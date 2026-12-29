@@ -4,28 +4,27 @@
  */
 export const site = {
   /** One line under the store name, in the hero and the page titles. */
-  tagline: "Thoughtfully made, delivered across Pakistan.",
+  tagline: "Home decor, delivered across Pakistan.",
   /** The thin bar at the very top. Leave empty to hide it. */
-  announcement: "Cash on delivery available nationwide",
+  announcement: "Cash on delivery available",
   hero: {
-    eyebrow: "New season",
-    title: "Made for everyday elegance",
-    body: "Discover pieces our customers come back for, with easy cash on delivery and order tracking from checkout to your door.",
-    cta: { label: "Shop the collection", href: "/products" },
+    title: "For the corner you keep meaning to fill",
+    body: "Pieces for shelves, walls and tabletops. Order from your phone and pay in cash when they reach your door.",
+    cta: { label: "Shop all decor", href: "/products" },
   },
   /**
    * Home page sections, each a product tag set in the dashboard. A section with no live products is hidden.
    * Tags are free text in the dashboard: these are just the ones this storefront gives a meaning to.
    */
   sections: [
-    { tag: "featured", title: "Featured", subtitle: "Hand-picked by our team" },
-    { tag: "best-seller", title: "Best sellers", subtitle: "What everyone's ordering" },
+    { tag: "featured", title: "Featured", subtitle: "Pieces we'd put up first" },
+    { tag: "best-seller", title: "Best sellers", subtitle: "Ordered most often" },
   ],
   /** Shown as small badges on product cards when a product has the tag. */
   badges: { new: "New", "best-seller": "Best seller", featured: "Featured" } as Record<string, string>,
   promises: [
     { title: "Cash on delivery", body: "Pay when your order arrives." },
-    { title: "Nationwide delivery", body: "Shipped to every major city." },
+    { title: "Delivery cost up front", body: "See the charge for your city before you order." },
     { title: "Track every order", body: "Follow it from packing to your door." },
   ],
 };

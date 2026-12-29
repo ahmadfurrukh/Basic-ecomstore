@@ -2,6 +2,7 @@ import { listPublicProducts, type PublicProductSummary } from "@commerce/sdk";
 import Link from "next/link";
 
 import { ArrowRightIcon, CashIcon, PinIcon, TruckIcon } from "@/components/icons";
+import { DecorArt, Niche } from "@/components/niche";
 import { ProductGrid, ProductImage } from "@/components/product-card";
 import { SetupNotice } from "@/components/setup-notice";
 import { loadCategories, loadStore, serverApi, shopperHeaders } from "@/lib/server";
@@ -23,68 +24,78 @@ export default async function Home() {
   ]);
   if (!store) return <SetupNotice />;
 
-  const heroImages = newest.filter((product) => product.image).slice(0, 2);
+  const heroProducts = newest.filter((product) => product.image).slice(0, 3);
   const tiles = categories.filter((category) => category.parent_id === null).slice(0, 8);
 
   return (
     <main>
       <section className="hero">
         <div className="container hero-inner">
-          <div className="stack" style={{ gap: 20 }}>
-            <span className="eyebrow">{site.hero.eyebrow}</span>
+          <div className="hero-copy">
             <h1>{site.hero.title}</h1>
             <p className="lead">{site.hero.body}</p>
             <div className="row">
-              <Link href={site.hero.cta.href} className="btn btn-primary btn-lg">
+              <Link href={site.hero.cta.href} className="btn btn-accent btn-lg">
                 {site.hero.cta.label}
               </Link>
-              <Link href="/track" className="btn btn-outline btn-lg">
+              <Link href="/track" className="btn btn-ghost btn-lg">
                 Track an order
               </Link>
             </div>
           </div>
-          {heroImages.length === 2 && (
-            <div className="hero-art" aria-hidden="true">
-              {heroImages.map((product) => (
-                <Link key={product.id} href={`/products/${product.slug}`} className="tile" tabIndex={-1}>
-                  <ProductImage image={product.image} alt={product.name} sizes="(min-width: 900px) 22vw, 45vw" priority />
+          {/* Photos of the newest products, with a drawn piece wherever there isn't one yet. */}
+          <div className="hero-niches" aria-hidden="true">
+            {[0, 1, 2].map((slot) => {
+              const product = heroProducts[slot];
+              if (!product) {
+                return (
+                  <Niche key={slot}>
+                    <DecorArt index={slot} />
+                  </Niche>
+                );
+              }
+              return (
+                <Link key={slot} href={`/products/${product.slug}`} tabIndex={-1}>
+                  <Niche>
+                    <ProductImage image={product.image} alt="" sizes="(min-width: 900px) 20vw, 33vw" priority />
+                  </Niche>
                 </Link>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <div className="promises">
+      <ul className="promises container">
         {site.promises.map((promise, index) => {
           const Icon = PROMISE_ICONS[index % PROMISE_ICONS.length];
           return (
-            <div key={promise.title} className="promise">
+            <li key={promise.title} className="promise">
               <Icon />
               <div>
                 <strong>{promise.title}</strong>
                 <span className="small muted">{promise.body}</span>
               </div>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       {tiles.length > 0 && (
         <section className="section container">
           <div className="section-head">
-            <div>
-              <h2>Shop by category</h2>
-            </div>
+            <h2>Shop by category</h2>
           </div>
           <div className="category-grid">
-            {tiles.map((category) => (
-              <Link
-                key={category.id}
-                href={`/collections/${category.slug}`}
-                className={`category-tile${category.image ? "" : " no-image"}`}
-              >
-                {category.image && <ProductImage image={category.image} alt={category.name} sizes="(min-width: 768px) 25vw, 50vw" />}
+            {tiles.map((category, index) => (
+              <Link key={category.id} href={`/collections/${category.slug}`} className="category-tile">
+                <Niche>
+                  {category.image ? (
+                    <ProductImage image={category.image} alt="" sizes="(min-width: 768px) 25vw, 50vw" />
+                  ) : (
+                    <DecorArt index={index} />
+                  )}
+                </Niche>
                 <span className="label">{category.name}</span>
               </Link>
             ))}
@@ -100,7 +111,7 @@ export default async function Home() {
                 <h2>{section.title}</h2>
                 <p>{section.subtitle}</p>
               </div>
-              <Link href={`/products?tag=${encodeURIComponent(section.tag)}`} className="row small" style={{ gap: 6, fontWeight: 600 }}>
+              <Link href={`/products?tag=${encodeURIComponent(section.tag)}`} className="view-all">
                 View all <ArrowRightIcon className="icon-sm" />
               </Link>
             </div>
@@ -109,22 +120,27 @@ export default async function Home() {
         ) : null,
       )}
 
-      <section className="section container">
-        <div className="section-head">
-          <div>
-            <h2>New arrivals</h2>
-            <p>The latest additions to {store.name}</p>
+      {newest.length > 0 ? (
+        <section className="section container">
+          <div className="section-head">
+            <div>
+              <h2>New arrivals</h2>
+              <p>The latest additions to {store.name}</p>
+            </div>
+            <Link href="/products?sort=newest" className="view-all">
+              View all <ArrowRightIcon className="icon-sm" />
+            </Link>
           </div>
-          <Link href="/products?sort=newest" className="row small" style={{ gap: 6, fontWeight: 600 }}>
-            View all <ArrowRightIcon className="icon-sm" />
-          </Link>
-        </div>
-        {newest.length > 0 ? (
           <ProductGrid products={newest} />
-        ) : (
-          <p className="muted">No products yet. Add some in the dashboard and set them to live.</p>
-        )}
-      </section>
+        </section>
+      ) : (
+        <section className="section container">
+          <div className="opening">
+            <h2>The first pieces go up soon</h2>
+            <p>We&apos;re still setting up the shop. New arrivals will appear here as we add them.</p>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

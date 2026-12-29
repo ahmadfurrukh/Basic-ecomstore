@@ -28,7 +28,7 @@ export function MobileMenu({ items, storeName }: { items: MenuItem[]; storeName:
           <div className="overlay" onClick={() => setOpen(false)} />
           <aside className="drawer drawer-left" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="drawer-head">
-              <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.2rem" }}>{storeName}</strong>
+              <span className="brand">{storeName}</span>
               <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
                 <CloseIcon />
               </button>
@@ -107,7 +107,7 @@ export function SearchToggle() {
         <SearchIcon />
       </button>
       {open && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: "100%", background: "var(--bg)" }}>
+        <div className="search-panel">
           <Suspense>
             <SearchPanel onClose={() => setOpen(false)} />
           </Suspense>

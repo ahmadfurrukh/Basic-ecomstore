@@ -20,51 +20,60 @@ export function menuFrom(categories: PublicCategory[]): MenuItem[] {
     }));
 }
 
+/** Categories shown in the desktop bar. Any others go under "More". */
+const MENU_LIMIT = 3;
+
+function NavItem({ item }: { item: MenuItem }) {
+  return (
+    <li>
+      <Link href={item.href}>{item.name}</Link>
+      {item.children.length > 0 && (
+        <div className="submenu">
+          {item.children.map((child) => (
+            <Link key={child.href} href={child.href}>
+              {child.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+}
+
 export function Header({ storeName, categories }: { storeName: string; categories: PublicCategory[] }) {
   const menu = menuFrom(categories);
+  const extra = menu.slice(MENU_LIMIT);
   return (
     <>
       {site.announcement && <div className="announcement">{site.announcement}</div>}
       <header className="site-header">
-        <div className="container header-inner" style={{ position: "relative" }}>
-          <div className="header-left">
-            <MobileMenu items={menu} storeName={storeName} />
-            <SearchToggle />
-          </div>
+        <div className="container header-inner">
+          <MobileMenu items={menu} storeName={storeName} />
           <Link href="/" className="brand">
             {storeName}
           </Link>
+          <nav className="desktop-nav" aria-label="Main">
+            <ul>
+              <li>
+                <Link href="/products">Shop all</Link>
+              </li>
+              {menu.slice(0, MENU_LIMIT).map((item) => (
+                <NavItem key={item.href} item={item} />
+              ))}
+              {extra.length > 0 && <NavItem item={{ name: "More", href: "/products", children: extra }} />}
+              <li>
+                <Link href="/track">Track order</Link>
+              </li>
+            </ul>
+          </nav>
           <div className="header-right">
-            <Link href="/account" className="icon-btn" aria-label="My account">
+            <SearchToggle />
+            <Link href="/account" className="icon-btn desktop-only" aria-label="My account">
               <UserIcon />
             </Link>
             <CartButton />
           </div>
         </div>
-        <nav className="desktop-nav" aria-label="Main">
-          <ul className="container">
-            <li>
-              <Link href="/products">Shop all</Link>
-            </li>
-            {menu.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.name}</Link>
-                {item.children.length > 0 && (
-                  <div className="submenu">
-                    {item.children.map((child) => (
-                      <Link key={child.href} href={child.href}>
-                        {child.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </li>
-            ))}
-            <li>
-              <Link href="/track">Track order</Link>
-            </li>
-          </ul>
-        </nav>
       </header>
     </>
   );

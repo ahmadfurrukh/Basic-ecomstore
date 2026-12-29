@@ -9,6 +9,7 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "./icons";
 export function Footer({ store, categories }: { store: PublicStore | null; categories: PublicCategory[] }) {
   const name = store?.name ?? "Our store";
   const whatsapp = store ? whatsappLink(store.whatsapp_number) : null;
+  const hasContact = Boolean(store && (store.contact_phone || whatsapp || store.contact_email || store.address || store.hours));
   const topLevel = categories.filter((category) => category.parent_id === null).slice(0, 6);
   return (
     <>
@@ -45,43 +46,45 @@ export function Footer({ store, categories }: { store: PublicStore | null; categ
               </li>
             </ul>
           </div>
-          <div>
-            <h3>Contact</h3>
-            <ul>
-              {store?.contact_phone && (
-                <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                  <PhoneIcon className="icon-sm" />
-                  <a href={`tel:${store.contact_phone.replace(/\s/g, "")}`}>{store.contact_phone}</a>
-                </li>
-              )}
-              {whatsapp && (
-                <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                  <WhatsAppIcon className="icon-sm" />
-                  <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                    WhatsApp us
-                  </a>
-                </li>
-              )}
-              {store?.contact_email && (
-                <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-                  <MailIcon className="icon-sm" />
-                  <a href={`mailto:${store.contact_email}`}>{store.contact_email}</a>
-                </li>
-              )}
-              {store?.address && (
-                <li className="row" style={{ gap: 8, flexWrap: "nowrap", alignItems: "flex-start" }}>
-                  <PinIcon className="icon-sm" />
-                  <span>{store.address}</span>
-                </li>
-              )}
-              {store?.hours && (
-                <li className="row" style={{ gap: 8, flexWrap: "nowrap", alignItems: "flex-start" }}>
-                  <ClockIcon className="icon-sm" />
-                  <span className="pre">{store.hours}</span>
-                </li>
-              )}
-            </ul>
-          </div>
+          {hasContact && (
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                {store?.contact_phone && (
+                  <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
+                    <PhoneIcon className="icon-sm" />
+                    <a href={`tel:${store.contact_phone.replace(/\s/g, "")}`}>{store.contact_phone}</a>
+                  </li>
+                )}
+                {whatsapp && (
+                  <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
+                    <WhatsAppIcon className="icon-sm" />
+                    <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                      WhatsApp us
+                    </a>
+                  </li>
+                )}
+                {store?.contact_email && (
+                  <li className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
+                    <MailIcon className="icon-sm" />
+                    <a href={`mailto:${store.contact_email}`}>{store.contact_email}</a>
+                  </li>
+                )}
+                {store?.address && (
+                  <li className="row" style={{ gap: 8, flexWrap: "nowrap", alignItems: "flex-start" }}>
+                    <PinIcon className="icon-sm" />
+                    <span>{store.address}</span>
+                  </li>
+                )}
+                {store?.hours && (
+                  <li className="row" style={{ gap: 8, flexWrap: "nowrap", alignItems: "flex-start" }}>
+                    <ClockIcon className="icon-sm" />
+                    <span className="pre">{store.hours}</span>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
         </div>
         <div className="container footer-bottom">
           © {new Date().getFullYear()} {name}. Prices in PKR.
