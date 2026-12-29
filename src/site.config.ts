@@ -3,6 +3,8 @@
  * Everything else (store name, contact details, products, prices, payment methods) comes from the dashboard.
  */
 export const site = {
+  /** The store name shown on this site. Leave empty to use the one set in the dashboard, which emails always use. */
+  name: "Legacy Living Co",
   /** One line under the store name, in the hero and the page titles. */
   tagline: "Home decor, delivered across Pakistan.",
   /** The thin bar at the very top. Leave empty to hide it. */
