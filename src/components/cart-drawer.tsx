@@ -13,8 +13,9 @@ import { BagIcon, CloseIcon } from "./icons";
 export function CartButton() {
   const { count, openDrawer } = useCart();
   return (
-    <button type="button" className="icon-btn" onClick={openDrawer} aria-label={`Cart, ${count} items`}>
-      <BagIcon />
+    <button type="button" className="icon-btn cart-btn" onClick={openDrawer} aria-label={`Cart, ${count} items`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/design/bag.svg" alt="" width={18} height={16} />
       {count > 0 && <span className="cart-count">{count > 99 ? "99+" : count}</span>}
     </button>
   );

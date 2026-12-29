@@ -1,8 +1,7 @@
 import type { PublicCategory } from "@commerce/sdk";
 import Link from "next/link";
 
-import { site } from "@/site.config";
-
+import { Brand } from "./brand";
 import { CartButton } from "./cart-drawer";
 import { MobileMenu, SearchToggle, type MenuItem } from "./header-client";
 import { UserIcon } from "./icons";
@@ -44,37 +43,34 @@ export function Header({ storeName, categories }: { storeName: string; categorie
   const menu = menuFrom(categories);
   const extra = menu.slice(MENU_LIMIT);
   return (
-    <>
-      {site.announcement && <div className="announcement">{site.announcement}</div>}
-      <header className="site-header">
-        <div className="container header-inner">
-          <MobileMenu items={menu} storeName={storeName} />
-          <Link href="/" className="brand">
-            {storeName}
+    <header className="site-header">
+      <div className="container header-inner">
+        <MobileMenu items={menu} storeName={storeName} />
+        <Link href="/" className="brand-link">
+          <Brand name={storeName} />
+        </Link>
+        <nav className="desktop-nav" aria-label="Main">
+          <ul>
+            <li>
+              <Link href="/products">Shop all</Link>
+            </li>
+            {menu.slice(0, MENU_LIMIT).map((item) => (
+              <NavItem key={item.href} item={item} />
+            ))}
+            {extra.length > 0 && <NavItem item={{ name: "More", href: "/products", children: extra }} />}
+            <li>
+              <Link href="/track">Track order</Link>
+            </li>
+          </ul>
+        </nav>
+        <div className="header-right">
+          <SearchToggle />
+          <Link href="/account" className="icon-btn desktop-only" aria-label="My account">
+            <UserIcon />
           </Link>
-          <nav className="desktop-nav" aria-label="Main">
-            <ul>
-              <li>
-                <Link href="/products">Shop all</Link>
-              </li>
-              {menu.slice(0, MENU_LIMIT).map((item) => (
-                <NavItem key={item.href} item={item} />
-              ))}
-              {extra.length > 0 && <NavItem item={{ name: "More", href: "/products", children: extra }} />}
-              <li>
-                <Link href="/track">Track order</Link>
-              </li>
-            </ul>
-          </nav>
-          <div className="header-right">
-            <SearchToggle />
-            <Link href="/account" className="icon-btn desktop-only" aria-label="My account">
-              <UserIcon />
-            </Link>
-            <CartButton />
-          </div>
+          <CartButton />
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

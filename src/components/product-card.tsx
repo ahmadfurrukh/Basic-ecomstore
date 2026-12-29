@@ -63,6 +63,8 @@ export function ProductCard({ product, priority }: { product: PublicProductSumma
         {product.brand && <span className="card-brand">{product.brand}</span>}
         <span className="card-title">{product.name}</span>
         <Price price={product.min_price_paisa} maxPrice={product.max_price_paisa} compareAt={product.compare_at_paisa} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="card-cart" src="/design/cart.svg" alt="" width={40} height={40} />
       </div>
     </Link>
   );

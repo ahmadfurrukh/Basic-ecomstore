@@ -1,9 +1,8 @@
 import { listPublicProducts, type PublicProductSummary } from "@commerce/sdk";
 import Link from "next/link";
 
-import { ArrowRightIcon, CashIcon, PinIcon, TruckIcon } from "@/components/icons";
-import { DecorArt, Niche } from "@/components/niche";
 import { ProductGrid, ProductImage } from "@/components/product-card";
+import { RangeArt } from "@/components/range-art";
 import { SetupNotice } from "@/components/setup-notice";
 import { loadCategories, loadStore, serverApi, shopperHeaders } from "@/lib/server";
 import { site } from "@/site.config";
@@ -13,134 +12,136 @@ async function products(query: { tag?: string; sort?: "newest"; limit: number })
   return data?.items ?? [];
 }
 
-const PROMISE_ICONS = [CashIcon, TruckIcon, PinIcon];
+/** A plus marker on a photo, leading into the shop. x and y are percentages of the photo. */
+function Hotspot({ x, y, color, label }: { x: number; y: number; color: "orange" | "black"; label: string }) {
+  return (
+    <Link href="/products" className="hotspot" style={{ left: `${x}%`, top: `${y}%` }} aria-label={label}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/design/plus-${color}.svg`} alt="" width={40} height={40} />
+    </Link>
+  );
+}
 
 export default async function Home() {
-  const [store, categories, newest, ...sections] = await Promise.all([
+  const [store, categories, newest, best] = await Promise.all([
     loadStore(),
     loadCategories(),
     products({ sort: "newest", limit: 8 }),
-    ...site.sections.map((section) => products({ tag: section.tag, limit: 8 })),
+    products({ tag: site.bestSellers.tag, limit: 8 }),
   ]);
   if (!store) return <SetupNotice />;
 
-  const heroProducts = newest.filter((product) => product.image).slice(0, 3);
-  const tiles = categories.filter((category) => category.parent_id === null).slice(0, 8);
+  const topLevel = categories.filter((category) => category.parent_id === null).slice(0, 3);
+  const ranges =
+    topLevel.length > 0
+      ? topLevel.map((category) => ({ title: category.name, href: `/collections/${category.slug}`, image: category.image }))
+      : site.ranges.map((range) => ({ ...range, image: null }));
+  const shelf = best.length > 0 ? best : newest;
 
   return (
     <main>
-      <section className="hero">
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <h1>{site.hero.title}</h1>
-            <p className="lead">{site.hero.body}</p>
-            <div className="row">
-              <Link href={site.hero.cta.href} className="btn btn-accent btn-lg">
-                {site.hero.cta.label}
-              </Link>
-              <Link href="/track" className="btn btn-ghost btn-lg">
-                Track an order
-              </Link>
-            </div>
-          </div>
-          {/* Photos of the newest products, with a drawn piece wherever there isn't one yet. */}
-          <div className="hero-niches" aria-hidden="true">
-            {[0, 1, 2].map((slot) => {
-              const product = heroProducts[slot];
-              if (!product) {
-                return (
-                  <Niche key={slot}>
-                    <DecorArt index={slot} />
-                  </Niche>
-                );
-              }
-              return (
-                <Link key={slot} href={`/products/${product.slug}`} tabIndex={-1}>
-                  <Niche>
-                    <ProductImage image={product.image} alt="" sizes="(min-width: 900px) 20vw, 33vw" priority />
-                  </Niche>
-                </Link>
-              );
-            })}
-          </div>
+      <section className="hero container">
+        <div className="hero-copy">
+          <span className="eyebrow">{site.hero.eyebrow}</span>
+          <h1>{site.hero.title}</h1>
+          <p>{site.hero.body}</p>
+          <Link href={site.hero.cta.href} className="btn btn-dark btn-cta">
+            {site.hero.cta.label}
+          </Link>
+        </div>
+        <div className="hero-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/design/hero.webp"
+            alt="A bright living room with a cream armchair and a hanging lamp"
+            width={768}
+            height={1024}
+          />
+          <Hotspot x={29} y={33.4} color="orange" label="Shop lighting and decor" />
+          <Hotspot x={73.7} y={63.3} color="orange" label="Shop for the living room" />
+        </div>
+      </section>
+
+      {site.announcement && (
+        <div className="container">
+          <p className="offer">{site.announcement}</p>
+        </div>
+      )}
+
+      <section className="ranges container" aria-label="Shop by category">
+        {ranges.map((range) => (
+          <Link key={range.href} href={range.href} className="range">
+            <h2>{range.title}</h2>
+            <span className="btn btn-dark btn-cta">Show more</span>
+            <span className="range-media">
+              {range.image ? (
+                <ProductImage image={range.image} alt="" sizes="(min-width: 900px) 30vw, 50vw" />
+              ) : (
+                <RangeArt title={range.title} />
+              )}
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <section className="banner">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/design/banner.webp" alt="" width={1366} height={568} loading="lazy" />
+        <div className="banner-copy">
+          <span className="eyebrow">{site.banner.eyebrow}</span>
+          <h2>{site.banner.title}</h2>
+          <Link href={site.banner.cta.href} className="btn btn-dark btn-cta">
+            {site.banner.cta.label}
+          </Link>
         </div>
       </section>
 
       <ul className="promises container">
-        {site.promises.map((promise, index) => {
-          const Icon = PROMISE_ICONS[index % PROMISE_ICONS.length];
-          return (
-            <li key={promise.title} className="promise">
-              <Icon />
-              <div>
-                <strong>{promise.title}</strong>
-                <span className="small muted">{promise.body}</span>
-              </div>
-            </li>
-          );
-        })}
+        {site.promises.map((promise) => (
+          <li key={promise.title}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/design/${promise.icon}.svg`} alt="" width={90} height={90} />
+            <strong>{promise.title}</strong>
+            <p>{promise.body}</p>
+          </li>
+        ))}
       </ul>
 
-      {tiles.length > 0 && (
-        <section className="section container">
-          <div className="section-head">
-            <h2>Shop by category</h2>
+      <section className="room container">
+        <h2>{site.room.title}</h2>
+        <div className="room-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/design/room.webp"
+            srcSet="/design/room-900.webp 900w, /design/room.webp 2200w"
+            sizes="(min-width: 1366px) 1256px, 100vw"
+            alt="A sunlit room with a framed print above a wooden sideboard"
+            width={2200}
+            height={1505}
+            loading="lazy"
+          />
+          <Hotspot x={28.1} y={65.1} color="black" label="Shop decor for a sideboard" />
+          <Hotspot x={83.4} y={53.2} color="black" label="Shop for a reading corner" />
+        </div>
+        <div className="room-foot">
+          <div>
+            <h3>{site.room.subtitle}</h3>
+            <p>{site.room.body}</p>
           </div>
-          <div className="category-grid">
-            {tiles.map((category, index) => (
-              <Link key={category.id} href={`/collections/${category.slug}`} className="category-tile">
-                <Niche>
-                  {category.image ? (
-                    <ProductImage image={category.image} alt="" sizes="(min-width: 768px) 25vw, 50vw" />
-                  ) : (
-                    <DecorArt index={index} />
-                  )}
-                </Niche>
-                <span className="label">{category.name}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+          <Link href={site.room.cta.href} className="btn btn-dark btn-cta">
+            {site.room.cta.label}
+          </Link>
+        </div>
+      </section>
 
-      {site.sections.map((section, index) =>
-        sections[index].length > 0 ? (
-          <section key={section.tag} className="section container">
-            <div className="section-head">
-              <div>
-                <h2>{section.title}</h2>
-                <p>{section.subtitle}</p>
-              </div>
-              <Link href={`/products?tag=${encodeURIComponent(section.tag)}`} className="view-all">
-                View all <ArrowRightIcon className="icon-sm" />
-              </Link>
-            </div>
-            <ProductGrid products={sections[index].slice(0, 4)} />
-          </section>
-        ) : null,
-      )}
-
-      {newest.length > 0 ? (
-        <section className="section container">
-          <div className="section-head">
-            <div>
-              <h2>New arrivals</h2>
-              <p>The latest additions to {store.name}</p>
-            </div>
-            <Link href="/products?sort=newest" className="view-all">
-              View all <ArrowRightIcon className="icon-sm" />
-            </Link>
-          </div>
-          <ProductGrid products={newest} />
-        </section>
-      ) : (
-        <section className="section container">
-          <div className="opening">
-            <h2>The first pieces go up soon</h2>
-            <p>We&apos;re still setting up the shop. New arrivals will appear here as we add them.</p>
-          </div>
-        </section>
-      )}
+      <section className="shelf container">
+        <h2>{best.length > 0 ? site.bestSellers.title : site.bestSellers.fallbackTitle}</h2>
+        {shelf.length > 0 ? (
+          <ProductGrid products={shelf} />
+        ) : (
+          <p className="shelf-empty">We&apos;re still setting up the shop. The first pieces will appear here soon.</p>
+        )}
+      </section>
     </main>
   );
 }

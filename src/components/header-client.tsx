@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 
+import { Brand } from "./brand";
 import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
 
 export type MenuItem = { name: string; href: string; children: { name: string; href: string }[] };
@@ -28,7 +29,7 @@ export function MobileMenu({ items, storeName }: { items: MenuItem[]; storeName:
           <div className="overlay" onClick={() => setOpen(false)} />
           <aside className="drawer drawer-left" role="dialog" aria-modal="true" aria-label="Menu">
             <div className="drawer-head">
-              <span className="brand">{storeName}</span>
+              <Brand name={storeName} />
               <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
                 <CloseIcon />
               </button>
@@ -49,6 +50,7 @@ export function MobileMenu({ items, storeName }: { items: MenuItem[]; storeName:
                   )}
                 </div>
               ))}
+              <Link href="/search">Search</Link>
               <Link href="/track">Track your order</Link>
               <Link href="/account">My account</Link>
             </nav>

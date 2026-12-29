@@ -2,42 +2,46 @@
  * The storefront's whole look. Change the tokens in :root to rebrand it for a client.
  */
 :root {
-  --bg: #f1f5f4;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #e2ebe9;
-  --ink: #0f2a2d;
-  --ink-2: #3f5a5c;
-  --ink-3: #5d7577;
-  --line: #ccdad8;
-  --accent: #0d6169;
+  --surface-2: #f6f6f6;
+  --ink: #181818;
+  --ink-2: #4c4c49;
+  --ink-3: #6d6d68;
+  --line: #e4e4e0;
+  --accent: #181818;
   --accent-ink: #ffffff;
-  --wall: #0d6a72;
-  --wall-deep: #0a4a50;
-  --marigold: #f4b740;
-  --sale: #b13c22;
-  --ok: #1f6b45;
-  --ok-soft: #dcefe4;
+  --sage: #a1a483;
+  --sale: #b3391c;
+  --ok: #2f6b3c;
+  --ok-soft: #e7efdf;
   --warn: #7d5200;
-  --warn-soft: #fcedc9;
-  --danger: #b13c22;
-  --danger-soft: #fae5df;
+  --warn-soft: #f8efd8;
+  --danger: #b3391c;
+  --danger-soft: #fae8e2;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-display: var(--font-rozha), "Rockwell", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
 
-  --radius: 6px;
-  --radius-sm: 4px;
-  --shadow: 0 1px 2px rgb(15 42 45 / 0.08), 0 8px 24px rgb(15 42 45 / 0.08);
-  --shadow-lg: 0 12px 48px rgb(15 42 45 / 0.22);
-  --container: 1240px;
+  --radius: 0px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgb(24 24 24 / 0.06), 0 8px 24px rgb(24 24 24 / 0.08);
+  --shadow-lg: 0 12px 48px rgb(24 24 24 / 0.2);
+  --container: 1366px;
   --gutter: 16px;
   --header-h: 60px;
 }
 
 @media (min-width: 768px) {
   :root {
-    --gutter: 32px;
-    --header-h: 72px;
+    --gutter: 25px;
+    --header-h: 79px;
+  }
+}
+
+@media (min-width: 1080px) {
+  :root {
+    --gutter: 55px;
   }
 }
 
@@ -94,8 +98,8 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.12;
+  font-weight: 600;
+  line-height: 1.2;
   margin: 0;
   text-wrap: balance;
 }
@@ -189,8 +193,8 @@ p {
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 22px;
-  border-radius: var(--radius-sm);
+  padding: 0 24px;
+  border-radius: 44px;
   border: 1px solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
@@ -214,7 +218,7 @@ p {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 85%, black);
+  background: #3a3a36;
 }
 
 .btn-dark {
@@ -222,8 +226,9 @@ p {
   color: #fff;
 }
 
-.btn-dark:hover:not(:disabled) {
-  background: #000;
+.btn-dark:hover:not(:disabled),
+a:hover > .btn-dark {
+  background: #3a3a36;
 }
 
 .btn-outline {
@@ -237,23 +242,16 @@ p {
   color: #fff;
 }
 
-.btn-accent {
-  background: var(--marigold);
-  color: var(--ink);
-}
-
-.btn-accent:hover:not(:disabled) {
-  background: #ffcb62;
-}
-
-.btn-ghost {
-  border-color: rgb(255 255 255 / 0.5);
-  color: #fff;
-}
-
-.btn-ghost:hover:not(:disabled) {
-  border-color: #fff;
-  background: rgb(255 255 255 / 0.1);
+/* The design's wide-tracked pill, for calls to action. */
+.btn-cta {
+  min-height: 50px;
+  min-width: 196px;
+  font-size: 1.06rem;
+  font-weight: 500;
+  /* The last letter's tracking would push the label off centre. */
+  padding: 0 20px 0 24px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .btn-light {
@@ -315,22 +313,12 @@ p {
 
 /* ---------- Header ---------- */
 
-.announcement {
-  background: var(--marigold);
-  color: var(--ink);
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 6px var(--gutter);
-}
-
 /* No backdrop-filter here: it would trap the mobile menu's fixed drawer inside the header. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  background: var(--sage);
 }
 
 .header-inner {
@@ -340,34 +328,69 @@ p {
   gap: 8px;
 }
 
+.header-inner > .icon-btn,
+.header-right .icon-btn {
+  color: #fff;
+}
+
+.header-inner > .icon-btn:hover,
+.header-right .icon-btn:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.header-inner > .icon-btn {
+  margin-left: -10px;
+}
+
 .header-right {
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-left: auto;
+}
+
+.cart-btn::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+}
+
+.brand-link {
+  margin-right: auto;
+  min-width: 0;
+  color: #fff;
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
+  display: block;
+  font-family: var(--font-brand-fine), Georgia, serif;
+  font-size: clamp(0.9rem, 5.1vw, 1.2rem);
   line-height: 1.2;
-  color: var(--accent);
+  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
+}
+
+.brand b {
+  font-family: var(--font-brand-bold), sans-serif;
+  font-weight: 700;
 }
 
 @media (min-width: 768px) {
   .brand {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
+  }
+
+  .brand-link {
     flex: none;
   }
 }
 
 .desktop-nav {
   display: none;
-  margin-left: 28px;
+  margin-right: 28px;
 }
 
 .desktop-nav ul {
@@ -375,7 +398,7 @@ p {
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 2px;
+  gap: 7px;
 }
 
 .desktop-nav li {
@@ -385,14 +408,15 @@ p {
 .desktop-nav a {
   display: block;
   padding: 12px 12px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--ink-2);
+  font-size: clamp(0.85rem, 1.1vw, 1.06rem);
+  color: #fff;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .desktop-nav a:hover {
-  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
 .desktop-nav .submenu {
@@ -415,6 +439,8 @@ p {
 }
 
 .desktop-nav .submenu a {
+  color: var(--ink);
+  text-transform: none;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
 }
@@ -431,7 +457,7 @@ p {
   display: none;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1240px) {
   .desktop-nav {
     display: block;
   }
@@ -453,8 +479,8 @@ p {
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
   display: flex;
@@ -489,7 +515,7 @@ p {
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgb(6 28 31 / 0.55);
+  background: rgb(24 24 24 / 0.5);
   z-index: 60;
   animation: fade 0.2s ease;
 }
@@ -570,118 +596,371 @@ p {
   }
 }
 
-/* ---------- Niches (the taaq) ---------- */
+/* ---------- Home page ---------- */
 
-.niche {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 5 / 8;
-  padding: clamp(5px, 0.7vw, 9px) clamp(5px, 0.7vw, 9px) 0;
-  background: #fff;
-  clip-path: url(#niche-shape);
+.eyebrow {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
 }
-
-.niche-inner {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  clip-path: url(#niche-shape);
-  background:
-    radial-gradient(75% 55% at 50% 78%, rgb(255 205 104 / 0.34), transparent),
-    linear-gradient(#06363b, #0b555c);
-}
-
-.niche img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.decor-art {
-  position: absolute;
-  left: 3%;
-  bottom: 0;
-  width: 94%;
-  height: 84%;
-}
-
-/* ---------- Hero & sections ---------- */
 
 .hero {
-  background: var(--wall);
-  color: #fff;
-  border-bottom: 10px solid var(--marigold);
-}
-
-.hero-inner {
   display: grid;
-  gap: 36px;
-  padding-top: 40px;
+  padding: 0;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: flex-start;
+  justify-content: center;
+  background: #f6f6f6;
+  padding: 32px 23px 44px;
 }
 
-.hero h1 {
-  font-size: clamp(2.4rem, 4vw + 1.3rem, 4.4rem);
-  line-height: 1.04;
-  max-width: 13ch;
+.hero-copy h1 {
+  font-size: clamp(2.7rem, 5.1vw, 4.375rem);
+  font-weight: 700;
+  line-height: 1.1;
+  max-width: 7em;
+  margin: 12px 0 18px;
 }
 
-.hero .lead {
-  font-size: 1.1rem;
-  color: #d9ebea;
-  max-width: 42ch;
+.hero-copy p {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  max-width: 407px;
+  margin-bottom: 32px;
 }
 
-.hero-copy .row {
-  margin-top: 6px;
+.hero-photo {
+  position: relative;
+  aspect-ratio: 320 / 256;
 }
 
-/* The niches stand on the marigold ledge that closes the hero. */
-.hero-niches {
+.hero-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotspot {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  transition: scale 0.2s ease;
+}
+
+/* A finger-sized target around the small marker. */
+.hotspot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.hotspot img {
+  width: 100%;
+  height: 100%;
+}
+
+.hotspot:hover {
+  scale: 1.15;
+}
+
+.offer {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  padding: 20px 0 22px;
+  border-bottom: 2px solid #f3f3f3;
+}
+
+.ranges {
   display: grid;
-  grid-template-columns: 1fr 1.28fr 1fr;
-  align-items: end;
-  gap: clamp(10px, 1.6vw, 22px);
+  padding: 40px 0;
 }
 
-.hero-niches > * {
-  animation: niche-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+.range {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 200px;
+  padding: 24px 23px;
+  background: #e1e4c2;
 }
 
-.hero-niches > :nth-child(2) {
-  animation-delay: 0.1s;
+.range:nth-child(3n + 2) {
+  background: #dceeee;
 }
 
-.hero-niches > :nth-child(3) {
-  animation-delay: 0.2s;
+.range:nth-child(3n + 3) {
+  background: #f3efe1;
 }
 
-@keyframes niche-rise {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
+.range h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  max-width: 6.5em;
+}
+
+.range .btn-cta {
+  min-width: 156px;
+  min-height: 40px;
+  font-size: 0.94rem;
+  padding: 0 14px 0 18px;
+}
+
+.range > :not(.range-media) {
+  position: relative;
+  z-index: 1;
+}
+
+.range-media {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  width: 150px;
+  height: 150px;
+}
+
+.range-media img,
+.range-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner {
+  position: relative;
+  height: 300px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.banner > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 100%;
+}
+
+/* Keeps the white words readable over the pale wall and chair. */
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(24 24 24 / 0.62), rgb(24 24 24 / 0.38) 45%, transparent 75%);
+}
+
+.banner-copy {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 33px;
+}
+
+.banner-copy h2 {
+  font-size: clamp(1.6rem, 2.93vw, 2.5rem);
+  max-width: 8.3em;
+  margin: 14px 0 24px;
+}
+
+.promises {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.promises li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.promises strong {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.promises p {
+  font-size: 1.06rem;
+  max-width: 288px;
+}
+
+.room h2,
+.shelf h2 {
+  font-size: clamp(1.6rem, 2.93vw, 2.5rem);
+  text-align: center;
+  margin-bottom: clamp(24px, 3.6vw, 50px);
+}
+
+.room {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.room-photo {
+  position: relative;
+  aspect-ratio: 1256 / 601;
+}
+
+/* The design's crop: 37.65 of the 43.01 hidden parts sit above the frame. */
+.room-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 87.5%;
+}
+
+.room-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 18px 0;
+}
+
+.room-foot h3 {
+  font-size: 1.375rem;
+  margin-bottom: 12px;
+}
+
+.room-foot p {
+  font-size: 1.06rem;
+  max-width: 430px;
+}
+
+.shelf {
+  padding-top: clamp(48px, 5.8vw, 80px);
+}
+
+.shelf-empty {
+  text-align: center;
+  color: var(--ink-2);
+}
+
+@media (min-width: 768px) {
+  .hero,
+  .room {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .hero {
+    padding-top: 30px;
+  }
+
+  .hero-copy {
+    padding: 40px 33px;
+  }
+
+  .hero-photo {
+    aspect-ratio: 550 / 499;
+  }
+
+  .offer {
+    font-size: 1.25rem;
+    padding: 44px 0 26px;
+  }
+
+  .ranges {
+    gap: 16px;
+    padding: 46px var(--gutter) 80px;
+  }
+
+  .banner {
+    height: 372px;
+  }
+
+  .banner-copy {
+    padding: 0 83px;
+  }
+
+  .promises {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .room-foot {
+    padding: 40px 0 0;
   }
 }
 
 @media (min-width: 900px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    align-items: end;
-    gap: 40px;
-    padding-top: 64px;
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 46px;
   }
 
   .hero-copy {
-    align-self: center;
-    padding-bottom: 64px;
+    padding: 40px 30px 40px 12.5%;
+  }
+
+  .hero-photo {
+    aspect-ratio: 628 / 589;
+  }
+
+  .ranges {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .range {
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    aspect-ratio: 408 / 525;
+    padding: 28% 20px 0;
+  }
+
+  .range h2 {
+    font-size: clamp(1.75rem, 2.93vw, 2.5rem);
+    min-height: 2.4em;
+    display: flex;
+    align-items: center;
+  }
+
+  .range .btn-cta {
+    min-width: 196px;
+    min-height: 50px;
+    font-size: 1.06rem;
+    padding: 0 20px 0 24px;
+  }
+
+  .range-media {
+    right: 15%;
+    width: 70%;
+    height: 44%;
+  }
+
+  .banner {
+    height: clamp(440px, 41.6vw, 640px);
+  }
+
+  .banner-copy {
+    padding: 0 max(17.5vw, calc((100vw - 1366px) / 2 + 239px));
   }
 }
 
@@ -694,6 +973,8 @@ p {
   }
 }
 
+/* ---------- Sections on other pages ---------- */
+
 /* Longhand, so it keeps the side gutter from .container. */
 .section {
   padding-top: 56px;
@@ -701,119 +982,7 @@ p {
 }
 
 .section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
   margin-bottom: 24px;
-}
-
-.section-head p {
-  color: var(--ink-2);
-  margin-top: 4px;
-}
-
-.promises {
-  list-style: none;
-  display: grid;
-  gap: 18px;
-  padding-top: 28px;
-  padding-bottom: 28px;
-}
-
-@media (min-width: 768px) {
-  .promises {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-}
-
-.promise {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.promise .icon {
-  color: var(--accent);
-  margin-top: 2px;
-}
-
-.promise strong {
-  display: block;
-}
-
-.view-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  font-weight: 600;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-.view-all:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.opening {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 32px 0 8px;
-  border-top: 1px solid var(--line);
-}
-
-.opening p {
-  color: var(--ink-2);
-  max-width: 52ch;
-}
-
-/* ---------- Category tiles ---------- */
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px 16px;
-}
-
-@media (min-width: 768px) {
-  .category-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px 28px;
-  }
-}
-
-.category-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.category-tile .niche {
-  aspect-ratio: 3 / 4;
-  background: var(--marigold);
-}
-
-.category-tile .niche-inner > * {
-  transition: transform 0.4s ease;
-  transform-origin: 50% 100%;
-}
-
-.category-tile:hover .niche-inner > * {
-  transform: scale(1.05);
-}
-
-.category-tile .label {
-  font-weight: 600;
-  font-size: 1.05rem;
-  text-align: center;
-}
-
-.category-tile:hover .label {
-  color: var(--accent);
 }
 
 /* ---------- Product cards ---------- */
@@ -845,7 +1014,7 @@ p {
 
 .card-media {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 300 / 278;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface-2);
@@ -915,9 +1084,23 @@ p {
 }
 
 .card-body {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding-right: 48px;
+}
+
+.card-cart {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.card:hover .card-cart {
+  filter: brightness(0.92);
 }
 
 .card-brand {
@@ -926,7 +1109,7 @@ p {
 }
 
 .card-title {
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
 }
 
@@ -1082,7 +1265,7 @@ p {
 .textarea:focus {
   outline: none;
   border-color: var(--ink-2);
-  box-shadow: 0 0 0 3px rgb(13 97 105 / 0.18);
+  box-shadow: 0 0 0 3px rgb(24 24 24 / 0.1);
 }
 
 .input[aria-invalid="true"] {
@@ -1694,7 +1877,7 @@ details.disclosure > div {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, var(--surface-2) 25%, #d3e0dd 37%, var(--surface-2) 63%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, #ebebe8 37%, var(--surface-2) 63%);
   background-size: 400% 100%;
   animation: shimmer 1.4s ease infinite;
   border-radius: var(--radius-sm);
@@ -1750,58 +1933,91 @@ details.disclosure > div {
 /* ---------- Footer ---------- */
 
 .site-footer {
-  margin-top: 72px;
-  background: var(--wall-deep);
-  color: #cfe3e2;
-  font-size: 0.92rem;
-}
-
-.footer-grid {
-  display: grid;
-  gap: 32px;
-  padding: 48px var(--gutter);
-}
-
-@media (min-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-  }
-}
-
-.site-footer h3 {
+  margin-top: 80px;
+  background: var(--sage);
   color: #fff;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 14px;
+  padding: 56px 0 48px;
 }
 
-.site-footer .footer-brand {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  line-height: 1.15;
-  color: #fff;
-  margin-bottom: 8px;
-}
-
-.site-footer ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.footer-ask {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  text-align: center;
 }
 
-.site-footer a:hover {
-  color: #fff;
+.footer-ask h2 {
+  font-size: clamp(1.75rem, 3.66vw, 3.125rem);
+  font-weight: 700;
 }
 
-.footer-bottom {
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  padding: 18px var(--gutter);
-  font-size: 0.8rem;
-  color: #a9c8c7;
+.footer-ask p {
+  font-size: 1.125rem;
+  max-width: 480px;
+  margin: 16px 0 24px;
+}
+
+.footer-ask .btn {
+  min-width: 262px;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 40px;
+  font-style: normal;
+}
+
+.footer-legal {
+  text-align: center;
+  font-size: 0.875rem;
+  margin: 48px 0 32px;
+}
+
+.footer-base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 1017px;
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.footer-base nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}
+
+.footer-base nav a {
+  padding: 8px 0;
+}
+
+.site-footer nav a:hover,
+.footer-contact a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .site-footer {
+    padding: 112px 0 72px;
+  }
+
+  .footer-base {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }
 
 .whatsapp-fab {

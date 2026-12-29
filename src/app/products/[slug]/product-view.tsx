@@ -237,7 +237,7 @@ export function ProductView({
               <CashIcon className="icon-sm" /> Cash on delivery available
             </span>
           )}
-          <span className="row" style={{ gap: 8 }}>
+          <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
             <TruckIcon className="icon-sm" /> Delivery charges shown at checkout for your city
           </span>
           {whatsapp && (
