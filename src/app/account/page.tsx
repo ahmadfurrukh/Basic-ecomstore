@@ -29,8 +29,8 @@ function Orders() {
     return (
       <div className="empty" style={{ padding: 32 }}>
         <p className="muted">You haven&apos;t placed any orders yet.</p>
-        <Link href="/products" className="btn btn-dark">
-          Start shopping
+        <Link href="/products" className="btn">
+          See everything
         </Link>
       </div>
     );
@@ -133,7 +133,7 @@ function Addresses() {
               <button type="button" className="link small" onClick={() => edit(address)}>
                 Edit
               </button>
-              <button type="button" className="link small" style={{ color: "var(--danger)" }} onClick={() => remove(address.id)}>
+              <button type="button" className="link small" style={{ color: "var(--leaf)" }} onClick={() => remove(address.id)}>
                 Delete
               </button>
             </div>
@@ -165,7 +165,7 @@ function Addresses() {
           </div>
           {error && <div className="alert alert-error">{error}</div>}
           <div className="row">
-            <button className="btn btn-dark" type="submit" disabled={busy}>
+            <button className="btn" type="submit" disabled={busy}>
               Save address
             </button>
             <button className="btn btn-outline" type="button" onClick={() => setEditing(null)}>
@@ -214,7 +214,7 @@ function Profile({ session, onChange }: { session: Session; onChange: (session: 
         </label>
       )}
       <div className="row">
-        <button className="btn btn-dark" type="submit">
+        <button className="btn" type="submit">
           Save
         </button>
         {message && <span className="small muted">{message}</span>}
@@ -282,7 +282,7 @@ function AccountArea() {
 
 export default function AccountPage() {
   return (
-    <main className="page container">
+    <main className="page">
       <Suspense>
         <AccountArea />
       </Suspense>

@@ -1,13 +1,16 @@
 "use client";
 
 import type { PublicProduct, PublicVariant } from "@commerce/sdk";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
-import { CashIcon, CheckIcon, TruckIcon, WhatsAppIcon } from "@/components/icons";
-import { Price, salePercent } from "@/components/price";
-import { ProductImage } from "@/components/product-card";
+import { Price } from "@/components/price";
+import { rupees } from "@/lib/format";
+import { site } from "@/site.config";
+
+import { Gallery } from "./gallery";
 
 const MAX_QUANTITY = 10;
 
@@ -90,192 +93,99 @@ export function ProductView({
     else openDrawer();
   }
 
-  const image = product.images[activeImage];
+  // The small bar at the bottom of a phone shows whenever the main button is off the screen.
+  const main = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState(false);
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setBar(!entry.isIntersecting));
+    if (main.current) seen.observe(main.current);
+    return () => seen.disconnect();
+  }, []);
+
   const soldOut = !variant || variant.availability === "out";
-  const percent = variant ? salePercent(variant.price_paisa, variant.compare_at_paisa) : null;
+  const materials = site.materials.filter((m) => product.tags.includes(m.tag));
+  const stock = !variant
+    ? "This combination isn't available"
+    : { in_stock: "In stock", low: "Only a few left", out: "Sold out for now" }[variant.availability];
 
   return (
     <div className="pdp">
-      <div className="gallery">
-        <div className="gallery-main">
-          <ProductImage image={image ?? null} alt={product.name} sizes="(min-width: 900px) 55vw, 100vw" min={1200} priority />
-        </div>
-        {product.images.length > 1 && (
-          <div className="thumbs">
-            {product.images.map((thumb, index) => (
-              <button
-                key={thumb.id}
-                type="button"
-                className="thumb"
-                aria-current={index === activeImage}
-                aria-label={`Show image ${index + 1}`}
-                onClick={() => setActiveImage(index)}
-              >
-                <ProductImage image={thumb} alt="" sizes="80px" min={200} />
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="pdp-info">
-        <div className="stack" style={{ gap: 10 }}>
-          {product.brand && <span className="card-brand">{product.brand}</span>}
+      <Gallery images={product.images} name={product.name} active={activeImage} onPick={setActiveImage} />
+      <div className="buy">
+        <div className="buy-in">
+          <p className="kick">
+            {materials.map((m) => <Link key={m.tag} href={`/products?tag=${m.tag}`}>{m.name}</Link>)}
+            {materials[0] && <span className="urdu" lang="ur" dir="rtl">{materials[0].urdu}</span>}
+            {product.brand && <span>{product.brand}</span>}
+          </p>
           <h1>{product.name}</h1>
           {variant && (
-            <div className="row">
-              <Price price={variant.price_paisa} compareAt={variant.compare_at_paisa} large />
-              {percent !== null && percent > 0 && <span className="pill pill-sale">Save {percent}%</span>}
+            <div className="big-price">
+              <Price price={variant.price_paisa} compareAt={variant.compare_at_paisa} />
             </div>
           )}
-          {product.short_description && <p className="muted">{product.short_description}</p>}
-        </div>
+          {product.short_description && <p className="lead gap">{product.short_description}</p>}
 
-        {byOptions &&
-          product.options.map((option, optionIndex) => (
-            <div key={option.name} className="option-group" role="group" aria-label={option.name}>
-              <span className="field-label">
-                {option.name}: <span style={{ color: "var(--ink)" }}>{selected[optionIndex]}</span>
-              </span>
+          {byOptions &&
+            product.options.map((option, optionIndex) => (
+              <div key={option.name} className="option-group" role="group" aria-label={option.name}>
+                <span className="field-label">{option.name}: {selected[optionIndex]}</span>
+                <div className="option-values">
+                  {option.values.map((value) => {
+                    const available = isAvailable(optionIndex, value);
+                    return (
+                      <button key={value} type="button" className={`option-value${available ? "" : " unavailable"}`} aria-pressed={selected[optionIndex] === value} onClick={() => choose(optionIndex, value)}>
+                        {value}
+                        {!available && <span className="sr-only">, sold out</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+          {!byOptions && product.variants.length > 1 && (
+            <div className="option-group" role="group" aria-label="Options">
+              <span className="field-label">Choose one</span>
               <div className="option-values">
-                {option.values.map((value) => {
-                  const available = isAvailable(optionIndex, value);
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      className={`option-value${available ? "" : " unavailable"}`}
-                      aria-pressed={selected[optionIndex] === value}
-                      onClick={() => choose(optionIndex, value)}
-                      title={available ? undefined : "Sold out"}
-                    >
-                      {value}
-                    </button>
-                  );
-                })}
+                {product.variants.map((v) => (
+                  <button key={v.id} type="button" className={`option-value${v.availability === "out" ? " unavailable" : ""}`} aria-pressed={v.id === variantId} onClick={() => chooseVariant(v)}>
+                    {v.option_values.join(" / ") || v.sku || "Option"}
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
-
-        {!byOptions && product.variants.length > 1 && (
-          <div className="option-group" role="group" aria-label="Options">
-            <span className="field-label">Options</span>
-            <div className="option-values">
-              {product.variants.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  className={`option-value${v.availability === "out" ? " unavailable" : ""}`}
-                  aria-pressed={v.id === variantId}
-                  onClick={() => chooseVariant(v)}
-                >
-                  {v.option_values.join(" / ") || v.sku || "Option"}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div>
-          {!variant ? (
-            <span className="pill pill-muted">This combination isn&apos;t available</span>
-          ) : variant.availability === "out" ? (
-            <span className="pill pill-danger">Sold out</span>
-          ) : variant.availability === "low" ? (
-            <span className="pill pill-warn">Only a few left</span>
-          ) : (
-            <span className="pill pill-ok">
-              <CheckIcon className="icon-sm" style={{ width: 14, height: 14 }} /> In stock
-            </span>
           )}
-        </div>
 
-        <div className="row" style={{ alignItems: "stretch" }}>
-          <div className="qty" aria-label="Quantity">
-            <button type="button" aria-label="One fewer" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)}>
-              −
-            </button>
-            <output aria-live="polite">{quantity}</output>
-            <button
-              type="button"
-              aria-label="One more"
-              disabled={quantity >= MAX_QUANTITY}
-              onClick={() => setQuantity((q) => q + 1)}
-            >
-              +
-            </button>
-          </div>
-          <button
-            type="button"
-            className="btn btn-dark btn-lg"
-            style={{ flex: 1 }}
-            disabled={soldOut || busy !== null}
-            onClick={() => addToCart("drawer")}
-          >
-            {busy === "add" ? <span className="spinner" /> : soldOut ? "Sold out" : "Add to cart"}
-          </button>
-        </div>
-        {!soldOut && (
-          <button
-            type="button"
-            className="btn btn-primary btn-lg btn-block"
-            disabled={busy !== null}
-            onClick={() => addToCart("checkout")}
-          >
-            {busy === "buy" ? <span className="spinner" /> : "Buy it now"}
-          </button>
-        )}
-        {error && (
-          <div className="alert alert-error" role="alert">
-            {error}
-          </div>
-        )}
-
-        <div className="stack small muted" style={{ gap: 8 }}>
-          {paymentMethods.includes("cod") && (
-            <span className="row" style={{ gap: 8 }}>
-              <CashIcon className="icon-sm" /> Cash on delivery available
-            </span>
-          )}
-          <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
-            <TruckIcon className="icon-sm" /> Delivery charges shown at checkout for your city
-          </span>
-          {whatsapp && (
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="row" style={{ gap: 8, color: "var(--ink)" }}>
-              <WhatsAppIcon className="icon-sm" /> Questions? Ask us on WhatsApp
-            </a>
-          )}
-        </div>
-
-        <div>
-          {product.description && (
-            <details className="disclosure" open>
-              <summary>Description</summary>
-              {/* Sanitised by the API before it was stored, so it's safe to render as HTML. */}
-              <div className="prose" dangerouslySetInnerHTML={{ __html: product.description }} />
-            </details>
-          )}
-          {(variant?.sku || product.product_type) && (
-            <details className="disclosure">
-              <summary>Details</summary>
-              <div className="small muted stack" style={{ gap: 4 }}>
-                {product.product_type && <span>Type: {product.product_type}</span>}
-                {variant?.sku && <span>SKU: {variant.sku}</span>}
+          <div ref={main} className="buyrow">
+            {!soldOut && (
+              <div className="qty" role="group" aria-label="Quantity">
+                <button type="button" aria-label="One fewer" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)}>−</button>
+                <output aria-live="polite">{quantity}</output>
+                <button type="button" aria-label="One more" disabled={quantity >= MAX_QUANTITY} onClick={() => setQuantity((q) => q + 1)}>+</button>
               </div>
-            </details>
+            )}
+            <button type="button" className="btn btn-primary" disabled={soldOut || busy !== null} onClick={() => addToCart("drawer")}>
+              {busy === "add" ? "Adding…" : soldOut ? "Sold out" : "Add to bag"}
+            </button>
+          </div>
+          {!soldOut && (
+            <button type="button" className="btn btn-block" style={{ marginTop: 8 }} disabled={busy !== null} onClick={() => addToCart("checkout")}>
+              {busy === "buy" ? "One moment…" : "Buy now"}
+            </button>
           )}
-          <details className="disclosure">
-            <summary>Delivery &amp; payment</summary>
-            <div className="small muted stack" style={{ gap: 6 }}>
-              <span>We deliver across Pakistan. The delivery charge for your city is shown at checkout before you order.</span>
-              {paymentMethods.includes("cod") && <span>Pay in cash when your order arrives.</span>}
-              {paymentMethods.includes("manual_transfer") && (
-                <span>Or pay by bank or wallet transfer: details are shown once you place the order.</span>
-              )}
-              <span>Every order gets a tracking link so you can follow it to your door.</span>
-            </div>
-          </details>
+          {error && <div className="alert alert-error gap" role="alert">{error}</div>}
+          <p className="gap" style={{ fontWeight: 500 }}>{stock}</p>
+          <p className="muted">
+            {paymentMethods.includes("cod") && "Cash on delivery available. "}
+            Enter your city at checkout to see the delivery charge before you order.
+          </p>
+          {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="textbtn"><span>Ask about this on WhatsApp</span></a>}
         </div>
+      </div>
+      <div className="buybar" hidden={!bar || soldOut}>
+        {variant && <strong>{rupees(variant.price_paisa)}</strong>}
+        <button type="button" className="btn btn-primary" disabled={busy !== null} onClick={() => addToCart("drawer")}>Add to bag</button>
       </div>
     </div>
   );

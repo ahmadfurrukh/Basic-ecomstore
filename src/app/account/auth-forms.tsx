@@ -77,7 +77,7 @@ export function AuthForms({ onSignedIn }: { onSignedIn: (session: Session) => vo
       )}
       <form className="panel stack" onSubmit={submit} noValidate>
         <div>
-          <h1 style={{ fontSize: "1.6rem" }}>
+          <h1>
             {tab === "login" ? "Welcome back" : tab === "register" ? "Create your account" : "Reset your password"}
           </h1>
           <p className="muted small" style={{ marginTop: 6 }}>
@@ -136,7 +136,7 @@ export function AuthForms({ onSignedIn }: { onSignedIn: (session: Session) => vo
             {notice}
           </div>
         )}
-        <button className="btn btn-dark btn-block btn-lg" type="submit" disabled={busy}>
+        <button className="btn btn-block" type="submit" disabled={busy}>
           {busy ? <span className="spinner" /> : tab === "login" ? "Sign in" : tab === "register" ? "Create account" : "Send reset link"}
         </button>
         {tab === "forgot" && (

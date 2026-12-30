@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
-import { BagIcon } from "@/components/icons";
 import { DiscountCode, Totals } from "@/components/order-summary";
 import { ProductImage } from "@/components/product-card";
 import { LAST_ORDER_KEY, local, loadSession, type Address, type Session } from "@/lib/account";
@@ -19,7 +18,7 @@ type FieldErrors = Partial<Record<keyof Form | "payment_method", string>>;
 
 const METHOD_HELP: Record<Method, string> = {
   cod: "Pay in cash when your order arrives.",
-  manual_transfer: "Pay by bank or wallet transfer. We'll show the details after you order.",
+  manual_transfer: "Send the total to our account. We send your order once the payment is confirmed.",
 };
 
 function validate(form: Form): FieldErrors {
@@ -48,12 +47,16 @@ export default function CheckoutPage() {
   const attempt = useRef<string>("");
   const quoted = useRef("");
 
+  /** The dashboard decides how people can pay, so this is asked fresh and never remembered. */
+  async function loadMethods() {
+    const { data } = await getPublicStore();
+    if (!data) return;
+    setStore(data);
+    setMethod((current) => (data.payment_methods.includes(current) ? current : (data.payment_methods[0] ?? current)));
+  }
+
   useEffect(() => {
-    getPublicStore().then(({ data }) => {
-      if (!data) return;
-      setStore(data);
-      if (data.payment_methods.length > 0 && !data.payment_methods.includes("cod")) setMethod(data.payment_methods[0]);
-    });
+    void loadMethods();
     loadSession().then(async ({ data }) => {
       setSession(data);
       if (!data?.signed_in) return;
@@ -161,20 +164,21 @@ export default function CheckoutPage() {
     }
     setPlacing(false);
     if (!problem) return;
-    // The API answered, so no order was made: the next try is a new attempt. (A lost connection keeps the key.)
-    if (status !== 0) attempt.current = "";
+    // The API refused, so no order was made: the next try is a new attempt. After a lost connection or a server fault the
+    // order may exist, so the key is kept and trying again can't order twice.
+    if (status >= 400 && status < 500) attempt.current = "";
 
     if (problem.code === "out_of_stock") {
       const names = cart.lines
         .filter((line) => problem.fields[line.variant_id])
         .map((line) => `${line.product_name}${line.option_values.length ? ` (${line.option_values.join(" / ")})` : ""}: ${problem.fields[line.variant_id]}`);
-      setFailure({ message: "Some items don't have enough stock. Update your cart and try again.", items: names });
+      setFailure({ message: "Some items don't have enough stock. Update your bag and try again.", items: names });
       await refresh();
     } else if (problem.code === "cart_changed" || problem.code === "code_refused") {
       setFailure({ message: problem.message });
       await refresh();
     } else if (problem.code === "not_found") {
-      setFailure({ message: "Your cart expired. Please add your items again." });
+      setFailure({ message: "Your bag expired. Please add your items again." });
       reset();
     } else {
       const fieldErrors: FieldErrors = {};
@@ -183,6 +187,11 @@ export default function CheckoutPage() {
         if (key in form || key === "payment_method") fieldErrors[key] = message;
       }
       if (problem.code === "invalid_phone") fieldErrors.phone = problem.message;
+      if (problem.code === "quantity_limit") await refresh();
+      if (problem.code === "payment_method_unavailable") {
+        fieldErrors.payment_method = problem.message;
+        await loadMethods();
+      }
       setErrors(fieldErrors);
       setFailure({ message: problem.message });
     }
@@ -191,7 +200,7 @@ export default function CheckoutPage() {
 
   if (!ready) {
     return (
-      <main className="page container">
+      <main className="page">
         <div className="skeleton" style={{ height: 32, width: 220, marginBottom: 24 }} />
         <div className="skeleton" style={{ height: 300 }} />
       </main>
@@ -200,13 +209,12 @@ export default function CheckoutPage() {
 
   if (!cart || cart.lines.length === 0) {
     return (
-      <main className="page container">
+      <main className="page">
         <div className="empty">
-          <BagIcon />
-          <h1 style={{ fontSize: "1.6rem" }}>Your cart is empty</h1>
+          <h1>Your bag is empty</h1>
           {failure && <div className="alert alert-error">{failure.message}</div>}
-          <Link href="/products" className="btn btn-dark">
-            Start shopping
+          <Link href="/products" className="btn">
+            See everything
           </Link>
         </div>
       </main>
@@ -230,7 +238,7 @@ export default function CheckoutPage() {
     ) : null;
 
   return (
-    <main className="page container">
+    <main className="page">
       <div className="page-head">
         <h1>Checkout</h1>
         {session && !session.signed_in && (
@@ -350,6 +358,13 @@ export default function CheckoutPage() {
                 </label>
               ))}
             </div>
+            {method === "manual_transfer" && store?.manual_transfer_instructions && (
+              <div className="how-to-pay" style={{ marginTop: 12 }}>
+                <strong>How to pay</strong>
+                <p className="pre">{store.manual_transfer_instructions}</p>
+                <p className="small muted">You get an order number next. Use it as the payment reference.</p>
+              </div>
+            )}
             {errors.payment_method && <span className="field-error">{errors.payment_method}</span>}
           </section>
 
@@ -368,22 +383,16 @@ export default function CheckoutPage() {
           </div>
           <div>
             {cart.lines.map((line) => (
-              <div key={line.variant_id} className="row" style={{ flexWrap: "nowrap", padding: "8px 0", alignItems: "flex-start" }}>
-                <div className="cart-line-media" style={{ width: 56, flex: "none", position: "relative" }}>
+              <div key={line.variant_id} className="mini">
+                <div className="cart-line-media">
                   <ProductImage image={images[line.variant_id] ?? null} alt={line.product_name} sizes="56px" min={200} />
                 </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="small" style={{ fontWeight: 600 }}>
-                    {line.product_name}
-                  </div>
-                  <div className="small muted">
-                    {[line.option_values.join(" / "), `Qty ${line.quantity}`].filter(Boolean).join(" · ")}
-                  </div>
+                <div>
+                  <strong>{line.product_name}</strong>
+                  <div className="small muted">{[line.option_values.join(" / "), `Qty ${line.quantity}`].filter(Boolean).join(" · ")}</div>
                   {!line.enough_stock && <div className="field-error">Not enough stock</div>}
                 </div>
-                <span className="small" style={{ fontWeight: 600 }}>
-                  {rupees(line.line_total_paisa)}
-                </span>
+                <span>{rupees(line.line_total_paisa)}</span>
               </div>
             ))}
           </div>
@@ -393,11 +402,11 @@ export default function CheckoutPage() {
             <div className="alert alert-warn">
               Some items don&apos;t have enough stock.{" "}
               <Link href="/cart" className="link">
-                Update your cart
+                Update your bag
               </Link>
             </div>
           )}
-          <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={placing || short}>
+          <button type="submit" className="btn btn-primary btn-block" disabled={placing || short}>
             {placing ? <span className="spinner" /> : `Place order · ${rupees(cart.total_paisa)}`}
           </button>
           <p className="small muted" style={{ textAlign: "center" }}>

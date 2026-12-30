@@ -4,8 +4,6 @@ import { createStorefrontClient, getPublicStore, listPublicCategories, type Publ
 import { headers } from "next/headers";
 import { cache } from "react";
 
-import { site } from "@/site.config";
-
 /**
  * Server-side calls use the secret key, which never reaches the browser. This client is separate from the
  * browser's one (src/lib/browser.ts), so the two keys can't mix during server rendering.
@@ -24,7 +22,7 @@ export async function shopperHeaders(): Promise<Record<string, string>> {
 /** The store's public details, fetched once per request however many components ask. */
 export const loadStore = cache(async () => {
   const { data } = await getPublicStore({ client: serverApi, headers: await shopperHeaders() });
-  return data ? { ...data, name: site.name || data.name } : null;
+  return data ?? null;
 });
 
 /** Categories and collections in display order, fetched once per request. */

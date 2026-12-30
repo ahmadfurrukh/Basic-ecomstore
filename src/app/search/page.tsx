@@ -13,12 +13,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const { q = "", sort, cursor } = await searchParams;
   const query = q.trim();
   return (
-    <main className="page container">
+    <main className="page">
       <div className="page-head">
         <h1>{query ? `Results for “${query}”` : "Search"}</h1>
-        <form action="/search" className="search-form" role="search" style={{ maxWidth: 560, marginTop: 8 }}>
-          <input className="input" type="search" name="q" defaultValue={query} placeholder="Search products" aria-label="Search products" />
-          <button className="btn btn-dark" type="submit">
+        <form action="/search" className="search-form" role="search">
+          <input className="input" type="search" name="q" defaultValue={query} placeholder="Tawa, jars, masala…" aria-label="Search products" />
+          <button className="btn" type="submit">
             Search
           </button>
         </form>

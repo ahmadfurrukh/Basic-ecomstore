@@ -57,7 +57,7 @@ function Tracker() {
         <form className="panel stack" style={{ maxWidth: 520 }} onSubmit={find}>
           <label className="field">
             <span>Order number</span>
-            <input className="input" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="e.g. HAYA-1045" />
+            <input className="input" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="e.g. CHULHA-1001" />
           </label>
           <label className="field">
             <span>Mobile number used for the order</span>
@@ -70,7 +70,7 @@ function Tracker() {
               placeholder="0300 1234567"
             />
           </label>
-          <button className="btn btn-dark" type="submit" disabled={loading}>
+          <button className="btn" type="submit" disabled={loading}>
             {loading ? <span className="spinner" /> : "Find my order"}
           </button>
         </form>
@@ -97,7 +97,7 @@ function Tracker() {
 
 export default function TrackPage() {
   return (
-    <main className="page container">
+    <main className="page">
       <Suspense>
         <Tracker />
       </Suspense>

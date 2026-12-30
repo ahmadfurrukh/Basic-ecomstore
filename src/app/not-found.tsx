@@ -2,18 +2,15 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="page container">
+    <main className="page">
       <div className="empty">
-        <h1>Page not found</h1>
-        <p className="muted">The page you&apos;re looking for has moved or doesn&apos;t exist.</p>
-        <div className="row" style={{ justifyContent: "center" }}>
-          <Link href="/products" className="btn btn-dark">
-            Shop all products
-          </Link>
-          <Link href="/" className="btn btn-outline">
-            Go home
-          </Link>
-        </div>
+        <h1>We can&apos;t find that page</h1>
+        <p>It may have moved. Search for what you wanted.</p>
+        <form action="/search" className="search-form" role="search">
+          <input className="input" type="search" name="q" placeholder="Tawa, jars, masala…" aria-label="Search the shop" required />
+          <button className="btn" type="submit">Search</button>
+        </form>
+        <Link href="/" className="textbtn"><span>Go to the home page</span></Link>
       </div>
     </main>
   );

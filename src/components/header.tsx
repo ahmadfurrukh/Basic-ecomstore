@@ -1,10 +1,8 @@
 import type { PublicCategory } from "@commerce/sdk";
-import Link from "next/link";
 
-import { Brand } from "./brand";
-import { CartButton } from "./cart-drawer";
-import { MobileMenu, SearchToggle, type MenuItem } from "./header-client";
-import { UserIcon } from "./icons";
+import { site } from "@/site.config";
+
+import { HeaderBar, type MenuItem } from "./header-client";
 
 /** Top-level categories and collections, each with its sub-categories, in the dashboard's order. */
 export function menuFrom(categories: PublicCategory[]): MenuItem[] {
@@ -19,58 +17,12 @@ export function menuFrom(categories: PublicCategory[]): MenuItem[] {
     }));
 }
 
-/** Categories shown in the desktop bar. Any others go under "More". */
-const MENU_LIMIT = 3;
-
-function NavItem({ item }: { item: MenuItem }) {
-  return (
-    <li>
-      <Link href={item.href}>{item.name}</Link>
-      {item.children.length > 0 && (
-        <div className="submenu">
-          {item.children.map((child) => (
-            <Link key={child.href} href={child.href}>
-              {child.name}
-            </Link>
-          ))}
-        </div>
-      )}
-    </li>
-  );
-}
-
 export function Header({ storeName, categories }: { storeName: string; categories: PublicCategory[] }) {
-  const menu = menuFrom(categories);
-  const extra = menu.slice(MENU_LIMIT);
+  const materials = site.materials.map((m) => ({ name: m.name, urdu: m.urdu, href: `/products?tag=${m.tag}` }));
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <MobileMenu items={menu} storeName={storeName} />
-        <Link href="/" className="brand-link">
-          <Brand name={storeName} />
-        </Link>
-        <nav className="desktop-nav" aria-label="Main">
-          <ul>
-            <li>
-              <Link href="/products">Shop all</Link>
-            </li>
-            {menu.slice(0, MENU_LIMIT).map((item) => (
-              <NavItem key={item.href} item={item} />
-            ))}
-            {extra.length > 0 && <NavItem item={{ name: "More", href: "/products", children: extra }} />}
-            <li>
-              <Link href="/track">Track order</Link>
-            </li>
-          </ul>
-        </nav>
-        <div className="header-right">
-          <SearchToggle />
-          <Link href="/account" className="icon-btn desktop-only" aria-label="My account">
-            <UserIcon />
-          </Link>
-          <CartButton />
-        </div>
-      </div>
-    </header>
+    <>
+      {site.announcement && <p className="say">{site.announcement}</p>}
+      <HeaderBar storeName={storeName} items={menuFrom(categories)} materials={materials} />
+    </>
   );
 }

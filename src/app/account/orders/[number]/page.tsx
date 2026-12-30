@@ -20,7 +20,7 @@ export default function AccountOrder({ params }: { params: Promise<{ number: str
   }, [number]);
 
   return (
-    <main className="page container">
+    <main className="page">
       <nav className="breadcrumbs">
         <Link href="/account">My account</Link>
         <span>/</span>

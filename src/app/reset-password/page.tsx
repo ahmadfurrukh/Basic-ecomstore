@@ -33,9 +33,9 @@ function ResetForm() {
   if (!token) {
     return (
       <div className="panel stack">
-        <h1 style={{ fontSize: "1.6rem" }}>This link is incomplete</h1>
+        <h1>This link is incomplete</h1>
         <p className="muted">Open the link from your email again, or ask for a new one.</p>
-        <Link href="/account" className="btn btn-dark">
+        <Link href="/account" className="btn">
           Go to sign in
         </Link>
       </div>
@@ -45,9 +45,9 @@ function ResetForm() {
   if (done) {
     return (
       <div className="panel stack">
-        <h1 style={{ fontSize: "1.6rem" }}>Your password is set</h1>
+        <h1>Your password is set</h1>
         <p className="muted">You can now sign in with your new password.</p>
-        <Link href="/account" className="btn btn-dark">
+        <Link href="/account" className="btn">
           Sign in
         </Link>
       </div>
@@ -57,7 +57,7 @@ function ResetForm() {
   return (
     <form className="panel stack" onSubmit={submit} noValidate>
       <div>
-        <h1 style={{ fontSize: "1.6rem" }}>Choose a new password</h1>
+        <h1>Choose a new password</h1>
         <p className="muted small" style={{ marginTop: 6 }}>
           At least 10 characters.
         </p>
@@ -79,7 +79,7 @@ function ResetForm() {
           {error}
         </div>
       )}
-      <button className="btn btn-dark btn-block btn-lg" type="submit" disabled={busy}>
+      <button className="btn btn-block" type="submit" disabled={busy}>
         {busy ? <span className="spinner" /> : "Save password"}
       </button>
     </form>
@@ -88,7 +88,7 @@ function ResetForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <main className="page container">
+    <main className="page">
       <div className="auth-card">
         <Suspense>
           <ResetForm />

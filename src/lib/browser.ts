@@ -2,6 +2,8 @@
 
 import { configureStorefront, createCart } from "@commerce/sdk";
 
+import { friendly } from "./messages";
+
 // The publishable key: it only works from an address registered for this store in the platform console.
 configureStorefront({
   baseUrl: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000",
@@ -43,7 +45,7 @@ export function problem(error: unknown): ApiProblem {
   const body = (error as { error?: { code?: string; message?: string; fields?: Record<string, string> } })?.error;
   return {
     code: body?.code ?? "unknown_error",
-    message: body?.message ?? "Something went wrong. Please try again.",
+    message: friendly(body?.code ?? "unknown_error", body?.message),
     fields: body?.fields ?? {},
   };
 }

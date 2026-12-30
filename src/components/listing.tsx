@@ -3,13 +3,12 @@ import Link from "next/link";
 
 import { serverApi, shopperHeaders } from "@/lib/server";
 
-import { SearchIcon } from "./icons";
 import { ProductGrid } from "./product-card";
 
 export const SORTS = {
   newest: "Newest",
-  price_asc: "Price: low to high",
-  price_desc: "Price: high to low",
+  price_asc: "Price, low to high",
+  price_desc: "Price, high to low",
   name: "Name",
 } as const;
 
@@ -39,35 +38,27 @@ export async function Listing({ path, filters, keep = {} }: { path: string; filt
   return (
     <>
       <div className="toolbar">
-        <span className="small muted">
-          {items.length === 0 ? "No products" : `${items.length}${data?.next_cursor ? "+" : ""} products`}
-        </span>
-        <div className="chips" aria-label="Sort by">
+        <p className="muted">{items.length === 0 ? "No items" : `${items.length}${data?.next_cursor ? "+" : ""} ${items.length === 1 ? "item" : "items"}`}</p>
+        <nav className="sorts" aria-label="Sort by">
           {(Object.keys(SORTS) as Sort[]).map((sort) => (
-            <Link
-              key={sort}
-              className="chip"
-              aria-current={(filters.sort ?? "newest") === sort ? "page" : undefined}
-              href={href(path, { ...keep, sort: sort === "newest" ? undefined : sort })}
-              scroll={false}
-            >
+            <Link key={sort} aria-current={(filters.sort ?? "newest") === sort ? "true" : undefined} href={href(path, { ...keep, sort: sort === "newest" ? undefined : sort })} scroll={false}>
               {SORTS[sort]}
             </Link>
           ))}
-        </div>
+        </nav>
       </div>
       {error ? (
         <div className="alert alert-error">We couldn&apos;t load products right now. Please refresh in a moment.</div>
       ) : items.length === 0 ? (
         <div className="empty">
-          <SearchIcon />
-          <p className="muted">{filters.q ? `Nothing matches “${filters.q}”.` : "Nothing here yet. Check back soon."}</p>
-          <Link href="/products" className="btn btn-dark">
-            Browse all products
+          <h2 className="d3">{filters.q ? `Nothing found for “${filters.q}”` : "Nothing here yet"}</h2>
+          <p>{filters.q ? "Try a simpler word, like tawa or jar." : "New pieces are on their way."}</p>
+          <Link href="/products" className="btn">
+            See everything
           </Link>
         </div>
       ) : (
-        <ProductGrid products={items} />
+        <ProductGrid products={items} columns={path === "/products" ? 4 : 3} />
       )}
       {(filters.cursor || data?.next_cursor) && (
         <div className="pager">
@@ -77,7 +68,7 @@ export async function Listing({ path, filters, keep = {} }: { path: string; filt
             </Link>
           )}
           {data?.next_cursor && (
-            <Link className="btn btn-dark" href={href(path, { ...keep, sort: filters.sort, cursor: data.next_cursor })}>
+            <Link className="btn" href={href(path, { ...keep, sort: filters.sort, cursor: data.next_cursor })}>
               Next page
             </Link>
           )}

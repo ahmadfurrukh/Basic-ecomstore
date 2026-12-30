@@ -1,25 +1,21 @@
-/** Shown when the API can't be reached or the store key is wrong, instead of an empty shop. */
+import { RetrySoon } from "./retry-soon";
+
+/** Shown when the API can't be reached. Shoppers get a plain message that retries; developers also get the cause. */
 export function SetupNotice() {
   return (
-    <main className="page container">
-      <div className="panel stack" style={{ maxWidth: 640, margin: "0 auto" }}>
-        <h1 style={{ fontSize: "1.6rem" }}>This store isn&apos;t connected yet</h1>
+    <main className="page under">
+      <div className="empty">
+        <h1>We&apos;re opening the shop</h1>
         <p className="muted">
-          The storefront couldn&apos;t load the store from the Commerce API. Check its settings in <code>.env.local</code> (or
-          your host&apos;s environment variables):
+          This can take up to a minute. The page will refresh by itself.
         </p>
-        <ul className="muted" style={{ margin: 0, paddingLeft: 20 }}>
-          <li>
-            <code>NEXT_PUBLIC_API_URL</code> points at the running API.
-          </li>
-          <li>
-            <code>STORE_SECRET_KEY</code> is a live <code>sk_</code> key for this store, from the platform console.
-          </li>
-          <li>
-            <code>NEXT_PUBLIC_STORE_KEY</code> is its <code>pk_</code> key, and this site&apos;s address is registered for the store.
-          </li>
-        </ul>
-        <p className="small muted">Restart the storefront after changing them.</p>
+        <RetrySoon />
+        {process.env.NODE_ENV !== "production" && (
+          <p className="small muted" style={{ maxWidth: 560 }}>
+            For the developer: the Commerce API did not answer. Check NEXT_PUBLIC_API_URL and STORE_SECRET_KEY in .env.local, then
+            restart.
+          </p>
+        )}
       </div>
     </main>
   );

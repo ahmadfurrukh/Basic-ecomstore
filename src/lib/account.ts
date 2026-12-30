@@ -3,6 +3,7 @@
 import type { AddressOut, AppApiV1CustomerProfile } from "@commerce/sdk";
 
 import type { ApiProblem } from "./browser";
+import { friendly } from "./messages";
 
 /** Where checkout leaves the confirmation for the "thank you" page, for this browser tab only. */
 export const LAST_ORDER_KEY = "last-order";
@@ -32,7 +33,7 @@ export async function local<T>(
       status: response.status,
       problem: {
         code: error.code ?? "unknown_error",
-        message: error.message ?? "Something went wrong. Please try again.",
+        message: friendly(error.code ?? "unknown_error", error.message),
         fields: error.fields ?? {},
       },
     };
@@ -40,7 +41,7 @@ export async function local<T>(
     return {
       data: null,
       status: 0,
-      problem: { code: "network", message: "We couldn't reach the store. Check your connection and try again.", fields: {} },
+      problem: { code: "network", message: friendly("network"), fields: {} },
     };
   }
 }

@@ -1,12 +1,14 @@
 {
-  "name": "storefront",
+  "name": "chulha-corner",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --port 3201",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
-    "start": "next start"
+    "start": "next start",
+    "demo": "node scripts/demo.mjs",
+    "load-store": "node scripts/load-store.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -18,5 +20,8 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.12"
   }
 }

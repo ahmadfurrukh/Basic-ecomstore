@@ -34,9 +34,9 @@ function Confirmation() {
       <div className="success-mark">
         <CheckIcon />
       </div>
-      <h1 style={{ fontSize: "1.8rem" }}>Thank you for your order!</h1>
+      <h1>Thank you for your order!</h1>
       <p className="muted">
-        Your order number is <strong style={{ color: "var(--ink)" }}>{number}</strong>.
+        Your order number is <strong style={{ color: "var(--iron)" }}>{number}</strong>.
         {order?.email ? ` We've emailed a confirmation to ${order.email}.` : " Keep it handy to track your order."}
       </p>
 
@@ -78,7 +78,7 @@ function Confirmation() {
           Track your order
         </Link>
         <Link href="/products" className="btn btn-outline">
-          Continue shopping
+          Keep looking
         </Link>
       </div>
     </div>
@@ -87,7 +87,7 @@ function Confirmation() {
 
 export default function SuccessPage() {
   return (
-    <main className="page container">
+    <main className="page">
       <Suspense>
         <Confirmation />
       </Suspense>

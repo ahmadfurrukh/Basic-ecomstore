@@ -4,7 +4,8 @@ import Link from "next/link";
 import { imageUrl, srcSet } from "@/lib/format";
 import { site } from "@/site.config";
 
-import { Price, salePercent } from "./price";
+import { Price } from "./price";
+import { QuickAdd } from "./quick-add";
 
 export function ProductImage({
   image,
@@ -41,41 +42,31 @@ export function ProductImage({
   );
 }
 
-export function ProductCard({ product, priority }: { product: PublicProductSummary; priority?: boolean }) {
-  const percent = salePercent(product.min_price_paisa, product.compare_at_paisa);
-  const badges = product.tags.filter((tag) => site.badges[tag]).slice(0, 1);
+/** A product standing on the shelf line. `columns` is how many fit on a wide screen. */
+export function ProductGrid({ products, columns = 4, full }: { products: PublicProductSummary[]; columns?: 3 | 4; full?: boolean }) {
   return (
-    <Link href={`/products/${product.slug}`} className={`card${product.available ? "" : " sold-out"}`}>
-      <div className="card-media">
-        <ProductImage
-          image={product.image}
-          alt={product.name}
-          sizes="(min-width: 1100px) 25vw, (min-width: 768px) 33vw, 50vw"
-          priority={priority}
-        />
-        <div className="card-badges">
-          {!product.available && <span className="pill pill-dark">Sold out</span>}
-          {product.available && percent !== null && percent > 0 && <span className="pill pill-sale">-{percent}%</span>}
-          {product.available && badges.map((tag) => <span key={tag} className="pill">{site.badges[tag]}</span>)}
-        </div>
-      </div>
-      <div className="card-body">
-        {product.brand && <span className="card-brand">{product.brand}</span>}
-        <span className="card-title">{product.name}</span>
-        <Price price={product.min_price_paisa} maxPrice={product.max_price_paisa} compareAt={product.compare_at_paisa} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="card-cart" src="/design/cart.svg" alt="" width={40} height={40} />
-      </div>
-    </Link>
-  );
-}
-
-export function ProductGrid({ products }: { products: PublicProductSummary[] }) {
-  return (
-    <div className="product-grid">
-      {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < 4} />
-      ))}
-    </div>
+    <ul className={`shelves${columns === 4 ? " four" : ""}${full ? " full" : ""}`} style={{ "--n": columns } as React.CSSProperties}>
+      {products.map((product, index) => {
+        const href = `/products/${product.slug}`;
+        const sale = product.compare_at_paisa !== null && product.compare_at_paisa > product.min_price_paisa;
+        const badge = product.tags.find((tag) => site.badges[tag]);
+        const note = !product.available ? "Sold out" : sale ? "Sale" : badge ? site.badges[badge] : null;
+        return (
+          <li key={product.id} className="card">
+            <div className="stand">
+              <Link href={href} tabIndex={-1} aria-hidden="true">
+                <ProductImage image={product.image} alt={product.name} sizes={`(max-width: 720px) 50vw, (max-width: 1000px) 40vw, ${Math.round(100 / columns)}vw`} priority={index < columns && !full} />
+              </Link>
+              {note && <span className="tag">{note}</span>}
+            </div>
+            <div className="card-text">
+              <h3 className="h4"><Link href={href}>{product.name}</Link></h3>
+              <Price price={product.min_price_paisa} maxPrice={product.max_price_paisa} compareAt={product.compare_at_paisa} />
+              {product.available && <QuickAdd slug={product.slug} name={product.name} choose={product.max_price_paisa > product.min_price_paisa} />}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

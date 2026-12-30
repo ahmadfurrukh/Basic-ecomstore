@@ -7,7 +7,6 @@ import { useState } from "react";
 import { rupees } from "@/lib/format";
 
 import { useCart } from "./cart-provider";
-import { TrashIcon } from "./icons";
 import { ProductImage } from "./product-card";
 
 export function CartLine({ line, onNavigate }: { line: CartLineOut; onNavigate?: () => void }) {
@@ -55,8 +54,8 @@ export function CartLine({ line, onNavigate }: { line: CartLineOut; onNavigate?:
               +
             </button>
           </div>
-          <button type="button" className="icon-btn" aria-label={`Remove ${line.product_name}`} disabled={busy} onClick={() => change(0)}>
-            <TrashIcon className="icon-sm" />
+          <button type="button" className="textbtn small" aria-label={`Remove ${line.product_name}`} disabled={busy} onClick={() => change(0)}>
+            <span>Remove</span>
           </button>
         </div>
       </div>

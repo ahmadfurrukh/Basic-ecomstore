@@ -25,7 +25,7 @@ export function OrderDetails({ order }: { order: TrackedOrder }) {
         <div className="spread">
           <div>
             <div className="small muted">Order</div>
-            <h2 style={{ fontSize: "1.5rem" }}>{order.number}</h2>
+            <h2>{order.number}</h2>
             <div className="small muted">Placed {shortDate(order.placed_at)}</div>
           </div>
           <div className="row">
@@ -35,18 +35,11 @@ export function OrderDetails({ order }: { order: TrackedOrder }) {
         </div>
         {!offPath && (
           <div>
-            <div className="progress" aria-hidden="true">
+            <ol className="journey">
               {JOURNEY.map((step, index) => (
-                <span key={step} className={index <= stage ? "done" : ""} />
+                <li key={step} className={index <= stage ? "done" : ""}>{label(step)}</li>
               ))}
-            </div>
-            <div className="progress-labels">
-              {JOURNEY.map((step, index) => (
-                <span key={step} className={index <= stage ? "done" : ""}>
-                  {label(step)}
-                </span>
-              ))}
-            </div>
+            </ol>
             <p className="sr-only">Current status: {label(order.fulfillment_status)}</p>
           </div>
         )}

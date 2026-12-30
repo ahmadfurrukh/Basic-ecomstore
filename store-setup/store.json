@@ -1,0 +1,80 @@
+{
+  "name": "Chulha Corner",
+  "contact_phone": "03486957409",
+  "contact_email": "info@chulhacorner.com",
+  "whatsapp_number": "",
+  "address": "",
+  "hours": "",
+  "delivery_fee_rs": 200,
+  "free_delivery_over_rs": 2500,
+  "delivery_days": "3 to 5 working days",
+  "exchange_days": 7,
+  "cash_on_delivery": true,
+  "bank_transfer": false,
+  "bank_transfer_instructions": "",
+  "categories": [
+    {
+      "key": "cookware",
+      "name": "Cookware",
+      "slug": "cookware",
+      "image": "karahi.jpg",
+      "description": "Karahi, tawa and pans for the stove."
+    },
+    {
+      "key": "utensils",
+      "name": "Utensils",
+      "slug": "utensils",
+      "image": "utensils.jpg",
+      "description": "Spatulas, ladles and spoons."
+    },
+    {
+      "key": "knives-and-cutting",
+      "name": "Cutting",
+      "slug": "knives-and-cutting",
+      "image": "board.jpg",
+      "description": "Boards and cutting tools."
+    },
+    {
+      "key": "appliances",
+      "name": "Appliances",
+      "slug": "appliances",
+      "image": "juicer.jpg",
+      "description": "Small machines that save time."
+    },
+    {
+      "key": "dining-and-serving",
+      "name": "Dining and serving",
+      "slug": "dining-and-serving",
+      "image": "chai.jpg",
+      "description": "Chai cups, lunch boxes and bottles."
+    },
+    {
+      "key": "organisation",
+      "name": "Organisation",
+      "slug": "organisation",
+      "image": "masala.jpg",
+      "description": "Masala boxes, jars and bottles for the shelf."
+    },
+    {
+      "key": "baking",
+      "name": "Baking",
+      "slug": "baking",
+      "image": "baking.jpg",
+      "description": "Tools for cakes, biscuits and naan."
+    },
+    {
+      "key": "food-preparation",
+      "name": "Food preparation",
+      "slug": "food-preparation",
+      "image": "chakla.jpg",
+      "description": "Choppers, graters and roti tools."
+    },
+    {
+      "key": "accessories",
+      "name": "Accessories",
+      "slug": "accessories",
+      "image": "caddy.jpg",
+      "description": "The useful things around the sink and counter."
+    }
+  ]
+}
