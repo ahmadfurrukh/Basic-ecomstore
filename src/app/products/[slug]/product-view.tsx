@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { useCart } from "@/components/cart-provider";
+import { CashIcon, PhoneIcon, SwapIcon, TruckIcon } from "@/components/icons";
 import { Price } from "@/components/price";
 import { rupees } from "@/lib/format";
 import { site } from "@/site.config";
@@ -25,10 +26,12 @@ function firstChoice(product: PublicProduct): PublicVariant | undefined {
 export function ProductView({
   product,
   whatsapp,
+  phone,
   paymentMethods,
 }: {
   product: PublicProduct;
   whatsapp: string | null;
+  phone: string | null;
   paymentMethods: string[];
 }) {
   const router = useRouter();
@@ -110,12 +113,11 @@ export function ProductView({
 
   return (
     <div className="pdp">
-      <Gallery images={product.images} name={product.name} active={activeImage} onPick={setActiveImage} />
+      <Gallery images={product.images} name={product.name} slug={product.slug} active={activeImage} onPick={setActiveImage} />
       <div className="buy">
         <div className="buy-in">
           <p className="kick">
             {materials.map((m) => <Link key={m.tag} href={`/products?tag=${m.tag}`}>{m.name}</Link>)}
-            {materials[0] && <span className="urdu" lang="ur" dir="rtl">{materials[0].urdu}</span>}
             {product.brand && <span>{product.brand}</span>}
           </p>
           <h1>{product.name}</h1>
@@ -124,7 +126,8 @@ export function ProductView({
               <Price price={variant.price_paisa} compareAt={variant.compare_at_paisa} />
             </div>
           )}
-          {product.short_description && <p className="lead gap">{product.short_description}</p>}
+          {variant ? <p className={`stock ${variant.availability}`}>{stock}</p> : <p className="stock out">{stock}</p>}
+          {product.short_description && <p className="lead" style={{ marginTop: 12 }}>{product.short_description}</p>}
 
           {byOptions &&
             product.options.map((option, optionIndex) => (
@@ -170,16 +173,17 @@ export function ProductView({
             </button>
           </div>
           {!soldOut && (
-            <button type="button" className="btn btn-block" style={{ marginTop: 8 }} disabled={busy !== null} onClick={() => addToCart("checkout")}>
+            <button type="button" className="btn btn-outline btn-block" style={{ marginTop: 10 }} disabled={busy !== null} onClick={() => addToCart("checkout")}>
               {busy === "buy" ? "One moment…" : "Buy now"}
             </button>
           )}
           {error && <div className="alert alert-error gap" role="alert">{error}</div>}
-          <p className="gap" style={{ fontWeight: 500 }}>{stock}</p>
-          <p className="muted">
-            {paymentMethods.includes("cod") && "Cash on delivery available. "}
-            Enter your city at checkout to see the delivery charge before you order.
-          </p>
+          <ul className="assure">
+            {paymentMethods.includes("cod") && <li><CashIcon />Pay in cash when your parcel arrives</li>}
+            <li><TruckIcon />Enter your city at checkout to see the delivery charge first</li>
+            <li><SwapIcon />Exchange unused items within {site.exchangeDays} days</li>
+            {phone && <li><PhoneIcon /><span>Questions? <a className="link" href={`tel:${phone.replace(/\s/g, "")}`}>Call {phone}</a></span></li>}
+          </ul>
           {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="textbtn"><span>Ask about this on WhatsApp</span></a>}
         </div>
       </div>

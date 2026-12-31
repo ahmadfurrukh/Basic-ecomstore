@@ -4,7 +4,7 @@
     "name": "Iron karahi with two handles",
     "slug": "iron-karahi-with-two-handles",
     "category": "cookware",
-    "price_rs": 1599,
+    "price_rs": 1149,
     "image": "karahi.jpg",
     "alt": "Black two-handled karahi filled with curry and topped with lemon",
     "short_description": "For chicken karahi, pakoray and everyday salan.",
@@ -28,7 +28,7 @@
     "name": "Iron roti tawa",
     "slug": "iron-roti-tawa",
     "category": "cookware",
-    "price_rs": 1699,
+    "price_rs": 1149,
     "image": "tawa.jpg",
     "alt": "Roti puffing up on a black iron tawa",
     "short_description": "A wide, flat tawa for roti, paratha and dosa.",
@@ -45,7 +45,8 @@
       "featured",
       "iron",
       "wood",
-      "first-kitchen"
+      "first-kitchen",
+      "ramadan"
     ]
   },
   {
@@ -53,7 +54,7 @@
     "name": "Masala box, set of 2",
     "slug": "masala-box-set-of-2",
     "category": "organisation",
-    "price_rs": 1199,
+    "price_rs": 849,
     "image": "masala.jpg",
     "alt": "Sectioned masala box with ground and whole spices",
     "short_description": "Keep mirch, haldi, zeera and dhania together by the stove.",
@@ -76,9 +77,9 @@
     "name": "Chai set: 6 clay cups and 3 strainers",
     "slug": "chai-set-6-clay-cups-and-3-strainers",
     "category": "dining-and-serving",
-    "price_rs": 1599,
+    "price_rs": 1049,
     "image": "chai.jpg",
-    "alt": "Milky chai in a ribbed clay cup with cardamom and ginger",
+    "alt": "Six clay cups, two filled with chai, and three steel strainers",
     "short_description": "Kulhad-style cups for doodh patti, with three strainers.",
     "about": "Six clay cups and three strainers, enough for the whole family's evening chai.",
     "details": [
@@ -101,7 +102,7 @@
     "name": "Wooden chopping board",
     "slug": "wooden-chopping-board",
     "category": "knives-and-cutting",
-    "price_rs": 1899,
+    "price_rs": 1149,
     "image": "board.jpg",
     "alt": "Wooden chopping board with sliced cucumber and tomato",
     "short_description": "A solid board with a side handle for lifting.",
@@ -125,7 +126,7 @@
     "name": "Wooden chakla belan set",
     "slug": "wooden-chakla-belan-set",
     "category": "food-preparation",
-    "price_rs": 1599,
+    "price_rs": 1049,
     "image": "chakla.jpg",
     "alt": "Rolled dough on a floured round wooden board beside a rolling pin",
     "short_description": "A round board and rolling pin for roti, paratha and puri.",
@@ -141,7 +142,8 @@
     "tags": [
       "featured",
       "wood",
-      "first-kitchen"
+      "first-kitchen",
+      "ramadan"
     ]
   },
   {
@@ -149,7 +151,7 @@
     "name": "Airtight pantry jars, set of 4",
     "slug": "airtight-pantry-jars-set-of-4",
     "category": "organisation",
-    "price_rs": 1799,
+    "price_rs": 1049,
     "image": "jars.jpg",
     "alt": "Glass jars of pasta, flour and oats on a wooden shelf",
     "short_description": "Clear jars for daal, chawal, pasta and cheeni.",
@@ -174,7 +176,7 @@
     "name": "Silicone utensil set, 12 pieces",
     "slug": "silicone-utensil-set-12-pieces",
     "category": "utensils",
-    "price_rs": 1999,
+    "price_rs": 1699,
     "image": "utensils.jpg",
     "alt": "Teal silicone utensils with wooden handles in a holder",
     "short_description": "Ladle, spoons and turners that go easy on non-stick pans.",
@@ -200,7 +202,7 @@
     "name": "Hand-press chopper, 1.5 litre",
     "slug": "hand-press-chopper-1-5-litre",
     "category": "food-preparation",
-    "price_rs": 1599,
+    "price_rs": 749,
     "image": "chopper.jpg",
     "alt": "Hand pressing the lid of a chopper full of green herbs",
     "short_description": "Press the lid to chop onions, dhania and green chillies.",
@@ -216,7 +218,8 @@
     "tags": [
       "featured",
       "plastic",
-      "steel"
+      "steel",
+      "trending"
     ]
   },
   {
@@ -224,7 +227,7 @@
     "name": "Rechargeable USB juicer",
     "slug": "rechargeable-usb-juicer",
     "category": "appliances",
-    "price_rs": 1499,
+    "price_rs": 1099,
     "image": "juicer.jpg",
     "alt": "White portable juicer bottle filled with cut fruit",
     "short_description": "Fresh juice, shakes and lassi at home or at work.",
@@ -248,7 +251,7 @@
     "name": "Sink organiser set",
     "slug": "sink-organiser-set",
     "category": "accessories",
-    "price_rs": 1299,
+    "price_rs": 649,
     "image": "caddy.jpg",
     "alt": "White sink tray holding a soap bottle, sponge and brush",
     "short_description": "Keeps soap, sponge and brush in one place beside the sink.",
@@ -272,7 +275,7 @@
     "name": "Bamboo spatulas with steel holder",
     "slug": "bamboo-spatulas-with-steel-holder",
     "category": "utensils",
-    "price_rs": 999,
+    "price_rs": 949,
     "image": "spatulas.jpg",
     "alt": "Three bamboo spatulas standing in a steel holder",
     "short_description": "Three light spatulas and a holder for the counter.",
@@ -295,7 +298,7 @@
     "name": "Grater and peeler set",
     "slug": "grater-and-peeler-set",
     "category": "food-preparation",
-    "price_rs": 999,
+    "price_rs": 899,
     "image": "grater.jpg",
     "alt": "Four-sided steel box grater beside a block of cheese",
     "short_description": "Grate gajar for halwa, slice salad and peel aloo.",
@@ -317,7 +320,7 @@
     "name": "Non-stick pan with glass lid",
     "slug": "non-stick-pan-with-glass-lid",
     "category": "cookware",
-    "price_rs": 1999,
+    "price_rs": 1899,
     "image": "pan.jpg",
     "alt": "Dark non-stick pan with a glass lid",
     "short_description": "An everyday pan with a lid you can see through.",
@@ -339,9 +342,9 @@
     "name": "Spice jars, set of 8",
     "slug": "spice-jars-set-of-8",
     "category": "organisation",
-    "price_rs": 1799,
+    "price_rs": 1749,
     "image": "spicejars.jpg",
-    "alt": "Labelled glass jars on white shelves",
+    "alt": "Three square glass jars of spices on a wooden shelf",
     "short_description": "Small jars that keep masalas in order.",
     "about": "Eight matching glass jars for the spices you reach for every day.",
     "details": [
@@ -361,9 +364,9 @@
     "name": "Glass oil spray bottles, set of 2",
     "slug": "glass-oil-spray-bottles-set-of-2",
     "category": "organisation",
-    "price_rs": 1199,
+    "price_rs": 699,
     "image": "oil.jpg",
-    "alt": "Glass spray bottle of green cooking oil on a wooden board",
+    "alt": "Two glass spray bottles, one with oil and one with vinegar",
     "short_description": "Use less oil on parathas, salads and air fryer snacks.",
     "about": "Two glass bottles with spray tops, one for oil and one for sirka.",
     "details": [
@@ -376,7 +379,9 @@
     "care": "Spray warm soapy water through the nozzle once a month to keep it clear.",
     "tags": [
       "glass",
-      "plastic"
+      "plastic",
+      "trending",
+      "ramadan"
     ]
   },
   {
@@ -384,11 +389,11 @@
     "name": "Baking starter set",
     "slug": "baking-starter-set",
     "category": "baking",
-    "price_rs": 1399,
+    "price_rs": 999,
     "image": "baking.jpg",
-    "alt": "Whisk, flour, eggs and a cake tray on a wooden table",
+    "alt": "Red dough mat with an egg beater, oil brush and ball of dough",
     "short_description": "Egg beater, dough mat and oil brush for cakes, biscuits and naan.",
-    "about": "The three tools you need before you buy anything else for baking. The cake tray, bowls and food in the photo are not included.",
+    "about": "The three tools you need before you buy anything else for baking.",
     "details": [
       "Egg beater",
       "Dough mat",
@@ -409,9 +414,9 @@
     "name": "Samosa and kabab kit",
     "slug": "samosa-and-kabab-kit",
     "category": "food-preparation",
-    "price_rs": 1099,
+    "price_rs": 899,
     "image": "samosa.jpg",
-    "alt": "Fried samosas in a basket with chutney",
+    "alt": "Samosa press, kabab shaper, steel frying spoon and red oil brush laid out on a counter",
     "short_description": "Shape samosas and shami kababs faster.",
     "about": "A samosa mould, kabab shaper, frying spoon and oil brush. The food in the photo is not included.",
     "details": [
@@ -427,7 +432,9 @@
       "plastic",
       "steel",
       "silicone",
-      "chai-at-five"
+      "chai-at-five",
+      "trending",
+      "ramadan"
     ]
   },
   {
@@ -435,9 +442,9 @@
     "name": "Lunch box with insulated bag",
     "slug": "lunch-box-with-insulated-bag",
     "category": "dining-and-serving",
-    "price_rs": 1399,
+    "price_rs": 949,
     "image": "lunch.jpg",
-    "alt": "Lunch boxes filled with fruit, crackers and vegetables",
+    "alt": "Mint lunch box with sandwiches and fruit in front of its insulated bag",
     "short_description": "One box and one bag for school or the office.",
     "about": "A clip-shut lunch box with its own insulated bag.",
     "details": [
@@ -449,7 +456,8 @@
     "usage": "",
     "care": "Wash the box after every use. Wipe the bag inside and leave it open to dry.",
     "tags": [
-      "plastic"
+      "plastic",
+      "trending"
     ]
   },
   {
@@ -457,7 +465,7 @@
     "name": "Insulated steel bottle",
     "slug": "insulated-steel-bottle",
     "category": "dining-and-serving",
-    "price_rs": 1499,
+    "price_rs": 899,
     "image": "bottle.jpg",
     "alt": "Red insulated steel bottle with a carry loop",
     "short_description": "A steel bottle for school, work and the road.",
@@ -472,6 +480,264 @@
     "care": "Wash by hand with a bottle brush. Leave the cap off to dry.",
     "tags": [
       "steel"
+    ]
+  },
+  {
+    "sku": "CC-131",
+    "name": "Air fryer paper liners, pack of 100",
+    "slug": "air-fryer-paper-liners-pack-of-100",
+    "category": "baking",
+    "price_rs": 549,
+    "image": "liners.jpg",
+    "alt": "Stack of paper liners beside an air fryer basket of fries",
+    "short_description": "Cook, lift out, throw away. The basket stays clean.",
+    "about": "Round paper liners that sit in the air fryer basket and catch the oil and crumbs, so there is far less to wash after fries, nuggets or samosay.",
+    "details": [
+      "Pack of 100",
+      "Raised sides to hold oil and crumbs"
+    ],
+    "material": "Paper",
+    "colour": "Natural",
+    "usage": "Put food on the liner before you switch the fryer on, so the paper stays down. Check that it fits flat in your basket.",
+    "care": "Use once and throw away. Keep the pack dry.",
+    "tags": [
+      "trending",
+      "paper",
+      "ramadan"
+    ]
+  },
+  {
+    "sku": "CC-132",
+    "name": "Silicone air fryer liner",
+    "slug": "silicone-air-fryer-liner",
+    "category": "baking",
+    "price_rs": 449,
+    "image": "silliner.jpg",
+    "alt": "Grey silicone air fryer liner with two side handles",
+    "short_description": "A liner you wash and use again.",
+    "about": "A soft silicone basket with two handles. It lifts food out in one go and saves the fryer’s own basket from scratches.",
+    "details": [
+      "Two side handles",
+      "Raised lines let air move under the food",
+      "Washable"
+    ],
+    "material": "Silicone",
+    "colour": "Depends on stock",
+    "usage": "Sit it flat in the basket. Food may need a few minutes longer than on the bare basket.",
+    "care": "Wash in warm soapy water. Let it dry fully before you stack it.",
+    "tags": [
+      "trending",
+      "silicone"
+    ]
+  },
+  {
+    "sku": "CC-133",
+    "name": "Digital kitchen scale",
+    "slug": "digital-kitchen-scale",
+    "category": "baking",
+    "price_rs": 999,
+    "image": "scale.jpg",
+    "alt": "Grey digital kitchen scale with a heap of salt",
+    "short_description": "Weigh atta, meat and baking ingredients without guessing.",
+    "about": "A flat scale with a clear display. Put a bowl on it, set it to zero and weigh what you add.",
+    "details": [
+      "Clear digital display",
+      "Sets to zero with a bowl on top"
+    ],
+    "material": "Steel and plastic",
+    "colour": "Grey",
+    "usage": "Use it on a flat, hard surface. Do not press on the plate.",
+    "care": "Wipe with a damp cloth. Never put it under the tap.",
+    "tags": [
+      "trending",
+      "steel",
+      "plastic"
+    ]
+  },
+  {
+    "sku": "CC-134",
+    "name": "Silicone spatula and oil brush set",
+    "slug": "silicone-spatula-and-oil-brush-set",
+    "category": "utensils",
+    "price_rs": 399,
+    "image": "spatula.jpg",
+    "alt": "Black silicone spatula and oil brush beside a tray of brownies",
+    "short_description": "A spatula and a brush for oil, ghee and egg wash.",
+    "about": "Soft heads that scrape a bowl clean and will not scratch a non-stick pan. The brush spreads oil on paratha, samosay and naan.",
+    "details": [
+      "Spatula",
+      "Oil brush"
+    ],
+    "material": "Silicone",
+    "colour": "Black",
+    "usage": "Do not leave the heads resting on a hot pan.",
+    "care": "Wash by hand in warm soapy water and dry before you put it away.",
+    "tags": [
+      "trending",
+      "silicone",
+      "ramadan"
+    ]
+  },
+  {
+    "sku": "CC-135",
+    "name": "Multi-blade vegetable cutter",
+    "slug": "multi-blade-vegetable-cutter",
+    "category": "food-preparation",
+    "price_rs": 799,
+    "image": "vegcutter.jpg",
+    "alt": "Orange vegetable slicer with steel blades beside onions",
+    "short_description": "Slice, shred and grate onions, potatoes and carrots.",
+    "about": "One frame and a few plates. Slide the vegetable across to slice it, or swap the plate to shred or grate.",
+    "details": [
+      "Changeable plates",
+      "Slices and grates"
+    ],
+    "material": "Plastic and steel",
+    "colour": "Orange",
+    "usage": "Cut large vegetables in half first. The blades are sharp, so keep fingers clear and children away.",
+    "care": "Rinse straight after use with the brush side of a sponge. Dry the blades.",
+    "tags": [
+      "trending",
+      "plastic",
+      "steel"
+    ]
+  },
+  {
+    "sku": "CC-136",
+    "name": "Rotary cheese grater",
+    "slug": "rotary-cheese-grater",
+    "category": "food-preparation",
+    "price_rs": 1399,
+    "image": "rotary.jpg",
+    "alt": "White rotary grater with a turning handle, dropping grated cheese into a bowl",
+    "short_description": "Turn the handle and it grates for you.",
+    "about": "A drum grater that stands on the counter. Feed in cheese, carrot or cucumber, turn the handle, and your fingers stay away from the blades.",
+    "details": [
+      "Turning handle",
+      "Pusher keeps fingers away from the drum"
+    ],
+    "material": "Plastic and steel",
+    "colour": "Depends on stock",
+    "usage": "Press the base onto a smooth, wet counter so it grips.",
+    "care": "Take the drum out and rinse it straight after use. Dry fully.",
+    "tags": [
+      "trending",
+      "plastic",
+      "steel"
+    ]
+  },
+  {
+    "sku": "CC-137",
+    "name": "Silicone chocolate moulds, set of 2",
+    "slug": "silicone-chocolate-moulds-set-of-2",
+    "category": "baking",
+    "price_rs": 799,
+    "image": "chocmould.jpg",
+    "alt": "Pink and cream silicone moulds for chocolate bars",
+    "short_description": "Make your own chocolates for Eid and birthdays.",
+    "about": "Two soft moulds for bars and squares. Pour, chill, and push each chocolate out from below.",
+    "details": [
+      "Two moulds",
+      "Bar and square shapes"
+    ],
+    "material": "Silicone",
+    "colour": "Pink and cream",
+    "usage": "Stand the mould on a tray before you fill it, then chill until set.",
+    "care": "Wash in warm soapy water. Let it dry fully before you stack it.",
+    "tags": [
+      "trending",
+      "silicone"
+    ]
+  },
+  {
+    "sku": "CC-138",
+    "name": "Food shape cutters, set of 8",
+    "slug": "food-shape-cutters-set-of-8",
+    "category": "baking",
+    "price_rs": 499,
+    "image": "cutters.jpg",
+    "alt": "Steel cutters in animal and square shapes on a white table",
+    "short_description": "Cut biscuits, sandwiches, roti and fruit into shapes.",
+    "about": "Steel cutters in assorted shapes for biscuits, sandwiches and fruit.",
+    "details": [
+      "8 cutters",
+      "Assorted shapes"
+    ],
+    "material": "Steel",
+    "colour": "Silver",
+    "usage": "Press straight down on a flat board. The lower edge is thin, so an adult should do the cutting.",
+    "care": "Wash by hand in warm soapy water and dry before you put it away.",
+    "tags": [
+      "trending",
+      "steel"
+    ]
+  },
+  {
+    "sku": "CC-139",
+    "name": "Fried egg shape rings, set of 4",
+    "slug": "fried-egg-shape-rings-set-of-4",
+    "category": "cookware",
+    "price_rs": 499,
+    "image": "eggrings.jpg",
+    "alt": "Round and heart egg rings in a pan, with star and flower rings beside it",
+    "short_description": "Neat, shaped eggs and pancakes for breakfast.",
+    "about": "Four rings with handles that stay out of the oil. They work for pancakes too.",
+    "details": [
+      "4 rings",
+      "Handles for lifting"
+    ],
+    "material": "Steel",
+    "colour": "Silver",
+    "usage": "Oil the ring and the pan, keep the flame low and add a spoon of water with the lid on to set the top.",
+    "care": "Wash by hand in warm soapy water and dry before you put it away.",
+    "tags": [
+      "trending",
+      "steel"
+    ]
+  },
+  {
+    "sku": "CC-140",
+    "name": "Burger patty press",
+    "slug": "burger-patty-press",
+    "category": "food-preparation",
+    "price_rs": 999,
+    "image": "burger.jpg",
+    "alt": "Hand pressing a burger patty flat on a hot plate",
+    "short_description": "Even burgers and kababs that cook at the same speed.",
+    "about": "Press down once for a flat, even patty. Good for burgers, chapli kababs and freezer batches.",
+    "details": [
+      "Round press",
+      "Handle on top"
+    ],
+    "material": "Metal",
+    "colour": "Silver",
+    "usage": "Line it with paper or rub in a little oil so the patty lifts out clean.",
+    "care": "Wash by hand in warm soapy water and dry before you put it away.",
+    "tags": [
+      "trending",
+      "ramadan"
+    ]
+  },
+  {
+    "sku": "CC-141",
+    "name": "Silicone ice cube tray",
+    "slug": "silicone-ice-cube-tray",
+    "category": "accessories",
+    "price_rs": 549,
+    "image": "icetray.jpg",
+    "alt": "White ice cube tray with flowers frozen in the cubes",
+    "short_description": "Cubes that push out from below.",
+    "about": "A soft tray for sharbat, lassi and juice. Each cube comes out with a push.",
+    "details": [
+      "Soft base"
+    ],
+    "material": "Silicone",
+    "colour": "White",
+    "usage": "Carry it to the freezer on a flat plate so it does not spill.",
+    "care": "Wash in warm soapy water. Let it dry fully before you stack it.",
+    "tags": [
+      "trending",
+      "silicone"
     ]
   }
 ]

@@ -26,7 +26,7 @@ export function QuickAdd({ slug, name, choose }: { slug: string; name: string; c
   }
 
   return (
-    <button type="button" className="textbtn" disabled={busy} onClick={onClick}>
+    <button type="button" className="btn btn-outline" disabled={busy} onClick={onClick}>
       <span>{busy ? "Adding…" : choose ? "Choose one" : "Add to bag"}<span className="sr-only">: {name}</span></span>
     </button>
   );

@@ -5,8 +5,10 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 
 import { useCart } from "./cart-provider";
-import { CloseIcon, MenuIcon, SearchIcon } from "./icons";
+import { BagIcon, CloseIcon, GridIcon, HeartIcon, HomeIcon, MenuIcon, SearchIcon, TruckIcon, UserIcon } from "./icons";
 import { useDialog } from "./use-dialog";
+import { useSaved } from "@/lib/saved";
+import { site } from "@/site.config";
 
 export type MenuItem = { name: string; href: string; children: { name: string; href: string }[] };
 type Material = { name: string; urdu: string; href: string };
@@ -23,10 +25,11 @@ function OnMove({ run }: { run: () => void }) {
   return null;
 }
 
-export function HeaderBar({ storeName, items, materials }: { storeName: string; items: MenuItem[]; materials: Material[] }) {
+export function HeaderBar({ storeName, items, materials, searches }: { storeName: string; items: MenuItem[]; materials: Material[]; searches: string[] }) {
   const pathname = usePathname();
   const { count, openDrawer } = useCart();
-  const [open, setOpen] = useState<"" | "shop" | "menu" | "search">("");
+  const saved = useSaved().length;
+  const [open, setOpen] = useState<"" | "shop" | "menu">("");
   const box = useRef<HTMLElement>(null);
   const menu = useDialog(open === "menu", () => setOpen(""));
   const [close] = useState(() => () => setOpen(""));
@@ -44,57 +47,65 @@ export function HeaderBar({ storeName, items, materials }: { storeName: string; 
     };
   }, [open]);
 
+  // The product page and checkout have their own button at the bottom of a phone, so the bar stays off there.
+  const dock = !/^\/(products\/.|checkout|cart)/.test(pathname);
+  const bagLabel = `Bag, ${count} ${count === 1 ? "item" : "items"}`;
   return (
-    <header ref={box} className={`head${pathname === "/" ? " over" : ""}`}>
-      <Suspense>
-        <OnMove run={close} />
-      </Suspense>
-      <div className="head-in pad">
-        <nav aria-label="Main">
-          <button type="button" className="burger" aria-label="Open menu" onClick={() => setOpen("menu")}>
-            <MenuIcon />
+    <>
+      <header ref={box} className="head">
+        <Suspense>
+          <OnMove run={close} />
+        </Suspense>
+        <div className="head-in pad">
+          <div className="row" style={{ gap: 4, flexWrap: "nowrap" }}>
+            <button type="button" className="burger slim-only" aria-label="Open menu" onClick={() => setOpen("menu")}>
+              <MenuIcon />
+            </button>
+            <Link className="mark" href="/" aria-label={`${storeName}, home`}>{storeName}<span lang="ur" dir="rtl">{site.urduName}</span></Link>
+          </div>
+          <Suspense fallback={<div className="find" style={{ minHeight: 49 }} />}>
+            <Find searches={searches} />
+          </Suspense>
+          <div className="tools">
+            <Link className="wide-only" href="/track"><TruckIcon />Track order</Link>
+            <Link className="wide-only" href="/account" aria-label="Account"><UserIcon /></Link>
+            <Link className="slim-only" href="/account" aria-label="Account"><UserIcon /></Link>
+            <Link href="/saved" aria-label={`Saved items, ${saved}`}><HeartIcon />{saved > 0 && <span className="count">{saved}</span>}</Link>
+            <button type="button" onClick={openDrawer} aria-label={bagLabel}>
+              <BagIcon />
+              {count > 0 && <span className="count">{count}</span>}
+            </button>
+          </div>
+        </div>
+        <nav className="bar pad wide-only" aria-label="Main">
+          <button type="button" className={open === "shop" ? "on" : ""} aria-expanded={open === "shop"} aria-controls="shop-menu" onClick={() => setOpen(open === "shop" ? "" : "shop")}>
+            <MenuIcon className="icon-sm" />Shop
           </button>
-          <button type="button" className="wide-only" aria-expanded={open === "shop"} aria-controls="shop-menu" onClick={() => setOpen(open === "shop" ? "" : "shop")}>
-            Shop
-          </button>
-          <Link className="wide-only" href="/products">New in</Link>
-          <Link className="wide-only" href="/care">Care</Link>
-          <Link className="wide-only" href="/about">About</Link>
+          <Link href="/products?tag=trending">Trending</Link>
+          {items.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.name}</Link>)}
+          <Link href="/products?tag=ramadan">Ramadan</Link>
         </nav>
-        <Link className="mark" href="/" aria-label={`${storeName}, home`}>{storeName}</Link>
-        <div className="tools">
-          <button type="button" className="wide-only" onClick={() => setOpen("search")}>Search</button>
-          <button type="button" className="slim-only iconbtn" aria-label="Search" onClick={() => setOpen("search")}>
-            <SearchIcon />
-          </button>
-          <Link className="wide-only" href="/track">Track order</Link>
-          <Link className="wide-only" href="/account">Account</Link>
-          <button type="button" onClick={openDrawer} aria-label={`Bag, ${count} ${count === 1 ? "item" : "items"}`}>
-            Bag ({count})
-          </button>
-        </div>
-      </div>
 
-      {open === "shop" && (
-        <div className="drop" id="shop-menu">
-          <div>
-            <p className="h4">Shop by what it does</p>
-            <ul className="cols">
-              <li><Link href="/products">Everything</Link></li>
-              {items.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.name}</Link>
-                  {item.children.map((child) => <Link key={child.href} href={child.href} className="child">{child.name}</Link>)}
-                </li>
-              ))}
-            </ul>
+        {open === "shop" && (
+          <div className="drop pad" id="shop-menu">
+            <div>
+              <p className="h4">All categories</p>
+              <ul className="cols">
+                <li><Link href="/products">Everything</Link></li>
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href}>{item.name}</Link>
+                    {item.children.map((child) => <Link key={child.href} href={child.href} className="child">{child.name}</Link>)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="h4">By material</p>
+              <ul className="cols" style={{ columns: 2 }}>{materials.map((m) => <li key={m.href}><Link href={m.href}>{m.name}</Link></li>)}</ul>
+            </div>
           </div>
-          <div>
-            <p className="h4">Shop by material</p>
-            <ul>{materials.map((m) => <li key={m.href}><Link href={m.href}>{m.name}</Link></li>)}</ul>
-          </div>
-        </div>
-      )}
+        )}
 
       <dialog className="side left" aria-label="Menu" {...menu}>
         <div className="side-head">
@@ -103,21 +114,8 @@ export function HeaderBar({ storeName, items, materials }: { storeName: string; 
         </div>
         <nav className="side-body" aria-label="Menu">
           <ul>
+            <li><Link className="big" href="/products?tag=trending" onClick={close}>Trending now</Link></li>
             <li><Link className="big" href="/products" onClick={close}>Everything</Link></li>
-          </ul>
-          <p className="h4 gap">Material</p>
-          <ul>
-            {materials.map((m) => (
-              <li key={m.href}>
-                <Link className="big" href={m.href} onClick={close}>
-                  {m.name}
-                  <span className="urdu" lang="ur" dir="rtl">{m.urdu}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="h4 gap">What it does</p>
-          <ul>
             {items.map((item) => (
               <li key={item.href}>
                 <Link className="big" href={item.href} onClick={close}>{item.name}</Link>
@@ -125,6 +123,8 @@ export function HeaderBar({ storeName, items, materials }: { storeName: string; 
               </li>
             ))}
           </ul>
+          <p className="h4 gap below" style={{ marginBottom: 10 }}>By material</p>
+          <div className="chips">{materials.map((m) => <Link key={m.href} className="chip" href={m.href} onClick={close}>{m.name}</Link>)}</div>
           <ul className="gap">
             {[["Track an order", "/track"], ["Your account", "/account"], ["Delivery", "/delivery"], ["Exchanges", "/exchanges"], ["Care guides", "/care"], ["About us", "/about"], ["Contact", "/contact"]].map(([text, href]) => (
               <li key={href}><Link className="child" href={href} onClick={close}>{text}</Link></li>
@@ -132,34 +132,43 @@ export function HeaderBar({ storeName, items, materials }: { storeName: string; 
           </ul>
         </nav>
       </dialog>
-      <SearchBox open={open === "search"} close={close} />
-    </header>
+      </header>
+      {dock && (
+        <nav className="dock" aria-label="Quick links">
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined}><HomeIcon />Home</Link>
+          <button type="button" onClick={() => setOpen("menu")}><GridIcon />Categories</button>
+          <Link href="/track" aria-current={pathname === "/track" ? "page" : undefined}><TruckIcon />Track order</Link>
+          <button type="button" onClick={openDrawer} aria-label={`${bagLabel}, open`}><BagIcon />Bag{count > 0 && <span className="count">{count}</span>}</button>
+        </nav>
+      )}
+    </>
   );
 }
 
-function SearchBox({ open, close }: { open: boolean; close: () => void }) {
+/** The search box, always in view. It keeps the words you searched for. */
+function Find({ searches }: { searches: string[] }) {
   const router = useRouter();
-  const dialog = useDialog(open, close);
-  const [q, setQ] = useState("");
-  const go = (text: string) => {
-    if (!text.trim()) return;
-    close();
-    router.push(`/search?q=${encodeURIComponent(text.trim())}`);
-  };
+  const params = useSearchParams();
+  const pathname = usePathname();
+  const current = pathname === "/search" ? (params.get("q") ?? "") : "";
   return (
-    <dialog className="side" aria-label="Search" {...dialog}>
-      <form className="side-head" role="search" action="/search" onSubmit={(event) => { event.preventDefault(); go(q); }}>
-        <label className="sr-only" htmlFor="find">Search the shop</label>
-        <input id="find" name="q" type="search" autoFocus autoComplete="off" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Search tawa, jars, masala…" />
-        <button type="submit" className="iconbtn" aria-label="Search"><SearchIcon /></button>
-        <button type="button" className="iconbtn" aria-label="Close search" onClick={close}><CloseIcon /></button>
-      </form>
-      <div className="side-body">
-        <p className="h4 gap">Try one of these</p>
-        {["Karahi", "Tawa", "Masala", "Jars", "Chai"].map((word) => (
-          <button key={word} type="button" className="big" onClick={() => go(word)}>{word}</button>
-        ))}
-      </div>
-    </dialog>
+    <form
+      key={current}
+      className="find"
+      role="search"
+      action="/search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const q = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+        if (!q) return;
+        (document.activeElement as HTMLElement | null)?.blur();
+        router.push(`/search?q=${encodeURIComponent(q)}`);
+      }}
+    >
+      <label className="sr-only" htmlFor="find">Search the shop</label>
+      <input id="find" name="q" type="search" autoComplete="off" list="find-words" defaultValue={current} placeholder="Search karahi, chopper, masala box" enterKeyHint="search" />
+      <datalist id="find-words">{searches.map((word) => <option key={word} value={word} />)}</datalist>
+      <button type="submit" aria-label="Search"><SearchIcon /></button>
+    </form>
   );
 }

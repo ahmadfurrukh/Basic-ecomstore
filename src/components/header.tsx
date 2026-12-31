@@ -22,7 +22,7 @@ export function Header({ storeName, categories }: { storeName: string; categorie
   return (
     <>
       {site.announcement && <p className="say">{site.announcement}</p>}
-      <HeaderBar storeName={storeName} items={menuFrom(categories)} materials={materials} />
+      <HeaderBar storeName={storeName} items={menuFrom(categories)} materials={materials} searches={site.searches} />
     </>
   );
 }

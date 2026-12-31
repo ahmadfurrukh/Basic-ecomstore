@@ -24,7 +24,7 @@ export function CartLine({ line, onNavigate }: { line: CartLineOut; onNavigate?:
   return (
     <div className="cart-line">
       <Link href={`/products/${line.product_slug}`} className="cart-line-media" onClick={onNavigate}>
-        <ProductImage image={images[line.variant_id] ?? null} alt={line.product_name} sizes="84px" min={200} />
+        <ProductImage slug={line.product_slug} image={images[line.variant_id] ?? null} alt={line.product_name} sizes="84px" min={200} />
       </Link>
       <div className="cart-line-body">
         <div className="spread" style={{ alignItems: "flex-start", flexWrap: "nowrap" }}>

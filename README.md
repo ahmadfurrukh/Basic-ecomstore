@@ -25,7 +25,7 @@ Measure your products with `SIZES-TO-CHECK.md`. Sizes are not in the shop until 
 **3. Connect.** Copy `.env.example` to a new file called `.env.local` and put in your two keys.
 
 **4. Load the products.** Run `npm run load-store`. It asks for your dashboard sign-in, shows what it will do, and waits for your yes.
-It adds the contact details, delivery charges, 9 categories, photos and 20 products. It is safe to run again: it skips what is
+It adds the contact details, delivery charges, 9 categories, photos and 31 products. It is safe to run again: it skips what is
 already there. If you do not enter stock, products show as sold out until you add it in the dashboard.
 
 **5. Put it online with Vercel**
@@ -48,7 +48,7 @@ The cart does not work until this is done.
 |---|---|
 | Products, photos, prices, stock, orders, delivery fee | The dashboard |
 | Headline, home page wording and pictures, material names, exchange days | `src/site.config.ts` |
-| Which products show under Iron, Clay, Wood, "Start with these" and so on | Tags on the product in the dashboard: `iron`, `clay`, `wood`, `glass`, `steel`, `silicone`, `plastic`, `featured`, `first-kitchen`, `chai-at-five`, `new`, `best-seller` |
+| Which products show under Trending now, Ready for Ramadan, Ready for Ramadan, Iron, Clay and so on | Tags on the product in the dashboard: `iron`, `clay`, `wood`, `glass`, `steel`, `silicone`, `plastic`, `featured`, `trending`, `ramadan`, `new`, `best-seller` |
 | Colours and fonts | top of `src/app/globals.css` |
 | Policy pages | `src/app/delivery`, `exchanges`, `privacy`, `terms`, `about` |
 
@@ -62,3 +62,7 @@ The product photos are stand-ins for the same kind of item. Replace them in the 
 - **Products show as sold out:** add stock in the dashboard.
 
 Keep `/track` and `/reset-password` at those addresses, because store emails link to them. Do not edit `src/vendor/commerce-sdk`.
+
+## Design
+
+Red, black and sage, with Urdu names. Banners, sets, the first eight products and Urdu names are in `src/site.config.ts`. Prices, stock and descriptions come from the dashboard. If a product has no photo in the dashboard, the copy in `public/img/p` is used.

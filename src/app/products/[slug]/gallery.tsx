@@ -8,7 +8,7 @@ import { ProductImage } from "@/components/product-card";
 import { useDialog } from "@/components/use-dialog";
 import { imageUrl } from "@/lib/format";
 
-export function Gallery({ images, name, active, onPick }: { images: PublicImage[]; name: string; active: number; onPick: (index: number) => void }) {
+export function Gallery({ images, name, slug, active, onPick }: { images: PublicImage[]; name: string; slug: string; active: number; onPick: (index: number) => void }) {
   const [open, setOpen] = useState(false);
   const [near, setNear] = useState(false);
   const close = () => {
@@ -17,7 +17,7 @@ export function Gallery({ images, name, active, onPick }: { images: PublicImage[
   };
   const dialog = useDialog(open, close);
   const image = images[active] ?? images[0];
-  if (!image) return <div className="gal"><ProductImage image={null} alt={name} sizes="58vw" /></div>;
+  if (!image) return <div className="gal"><ProductImage slug={slug} image={null} alt={name} sizes="58vw" /></div>;
   return (
     <div className="gal">
       <button type="button" className="gal-main" onClick={() => setOpen(true)} aria-label={`Zoom in on ${name}`}>

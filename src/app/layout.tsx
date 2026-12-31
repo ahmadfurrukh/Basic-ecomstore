@@ -10,8 +10,7 @@ import { site } from "@/site.config";
 
 import "./globals.css";
 
-const serif = localFont({ src: "../fonts/caslon.woff2", variable: "--font-serif", display: "swap", adjustFontFallback: "Times New Roman" });
-const sans = localFont({ src: "../fonts/hanken.woff2", variable: "--font-sans", display: "swap", weight: "100 900" });
+const sans = localFont({ src: "../fonts/anek.woff2", variable: "--font-sans", display: "swap", weight: "100 800", declarations: [{ prop: "font-stretch", value: "75% 125%" }] });
 const urdu = localFont({ src: "../fonts/nastaliq.woff2", variable: "--font-urdu", display: "swap", preload: false, adjustFontFallback: false });
 
 // Prices, stock and products change in the dashboard at any moment, and this storefront shows them at once.
@@ -28,12 +27,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#1d201c", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#1a1e1c", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const [store, categories] = await Promise.all([loadStore(), loadCategories()]);
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable} ${urdu.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${sans.variable} ${urdu.variable}`}>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <CartProvider>

@@ -7,7 +7,7 @@ export default function NotFound() {
         <h1>We can&apos;t find that page</h1>
         <p>It may have moved. Search for what you wanted.</p>
         <form action="/search" className="search-form" role="search">
-          <input className="input" type="search" name="q" placeholder="Tawa, jars, masala…" aria-label="Search the shop" required />
+          <input className="input" type="search" name="q" placeholder="Chopper, lunch box, tawa…" aria-label="Search the shop" required />
           <button className="btn" type="submit">Search</button>
         </form>
         <Link href="/" className="textbtn"><span>Go to the home page</span></Link>

@@ -25,3 +25,14 @@ Measure the real item, then add the size to its description in the dashboard.
 | CC-127 | Samosa and kabab kit | Kabab size: 8 cm across |
 | CC-108 | Lunch box with insulated bag | Box size: 18 x 13 x 6 cm; Holds: 1 litre |
 | CC-106 | Insulated steel bottle | Holds: 500 ml; Size: 26 cm tall, 7 cm across |
+| CC-131 | Air fryer paper liners, pack of 100 | To confirm: Pack count: 100; Width; Side height; Fryer sizes it fits |
+| CC-132 | Silicone air fryer liner | To confirm: Width; Depth; Highest safe temperature |
+| CC-133 | Digital kitchen scale | To confirm: Most it weighs; Smallest step; Battery type |
+| CC-134 | Silicone spatula and oil brush set | To confirm: Length of each piece; Heat it can take |
+| CC-135 | Multi-blade vegetable cutter | To confirm: Number of plates; Box size |
+| CC-136 | Rotary cheese grater | To confirm: Height; Number of drums; Base type |
+| CC-137 | Silicone chocolate moulds, set of 2 | To confirm: Mould size; Shapes in each |
+| CC-138 | Food shape cutters, set of 8 | To confirm: Number of cutters: 8; Shapes; Size of the largest |
+| CC-139 | Fried egg shape rings, set of 4 | To confirm: Number of rings: 4; Shapes; Width |
+| CC-140 | Burger patty press | To confirm: Patty width; Material |
+| CC-141 | Silicone ice cube tray, 37 cubes | To confirm: Cubes: 37; Tray size; Cube size |

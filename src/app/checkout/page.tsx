@@ -385,7 +385,7 @@ export default function CheckoutPage() {
             {cart.lines.map((line) => (
               <div key={line.variant_id} className="mini">
                 <div className="cart-line-media">
-                  <ProductImage image={images[line.variant_id] ?? null} alt={line.product_name} sizes="56px" min={200} />
+                  <ProductImage slug={line.product_slug} image={images[line.variant_id] ?? null} alt={line.product_name} sizes="56px" min={200} />
                 </div>
                 <div>
                   <strong>{line.product_name}</strong>

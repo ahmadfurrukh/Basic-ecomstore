@@ -1,9 +1,10 @@
-import { listPublicProducts } from "@commerce/sdk";
+import { listPublicProducts, type PublicCategory } from "@commerce/sdk";
 import Link from "next/link";
 
 import { serverApi, shopperHeaders } from "@/lib/server";
 
 import { ProductGrid } from "./product-card";
+import { SortPicker } from "./sort-picker";
 
 export const SORTS = {
   newest: "Newest",
@@ -13,6 +14,19 @@ export const SORTS = {
 } as const;
 
 export type Sort = keyof typeof SORTS;
+
+/** The row of categories above every list, so shoppers can move sideways without going back. */
+export function CategoryChips({ categories, current }: { categories: PublicCategory[]; current?: string }) {
+  const top = categories.filter((c) => c.parent_id === null);
+  if (top.length === 0) return null;
+  return (
+    <nav className="chips scroll" aria-label="Categories">
+      <Link href="/products" className="chip" aria-current={current === "" ? "page" : undefined}>All</Link>
+      <Link href="/products?tag=trending" className="chip" aria-current={current === "trending" ? "page" : undefined}>Trending</Link>
+      {top.map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="chip" aria-current={c.slug === current ? "page" : undefined}>{c.name}</Link>)}
+    </nav>
+  );
+}
 
 export function parseSort(value: string | undefined): Sort | undefined {
   return value && value in SORTS ? (value as Sort) : undefined;
@@ -39,26 +53,20 @@ export async function Listing({ path, filters, keep = {} }: { path: string; filt
     <>
       <div className="toolbar">
         <p className="muted">{items.length === 0 ? "No items" : `${items.length}${data?.next_cursor ? "+" : ""} ${items.length === 1 ? "item" : "items"}`}</p>
-        <nav className="sorts" aria-label="Sort by">
-          {(Object.keys(SORTS) as Sort[]).map((sort) => (
-            <Link key={sort} aria-current={(filters.sort ?? "newest") === sort ? "true" : undefined} href={href(path, { ...keep, sort: sort === "newest" ? undefined : sort })} scroll={false}>
-              {SORTS[sort]}
-            </Link>
-          ))}
-        </nav>
+        <SortPicker value={filters.sort ?? "newest"} choices={(Object.keys(SORTS) as Sort[]).map((sort) => ({ sort, label: SORTS[sort], href: href(path, { ...keep, sort: sort === "newest" ? undefined : sort }) }))} />
       </div>
       {error ? (
         <div className="alert alert-error">We couldn&apos;t load products right now. Please refresh in a moment.</div>
       ) : items.length === 0 ? (
         <div className="empty">
           <h2 className="d3">{filters.q ? `Nothing found for “${filters.q}”` : "Nothing here yet"}</h2>
-          <p>{filters.q ? "Try a simpler word, like tawa or jar." : "New pieces are on their way."}</p>
+          <p>{filters.q ? "Try a simpler word, like tawa or box." : "New pieces are on their way."}</p>
           <Link href="/products" className="btn">
             See everything
           </Link>
         </div>
       ) : (
-        <ProductGrid products={items} columns={path === "/products" ? 4 : 3} />
+        <ProductGrid products={items} under={filters.tag} eager />
       )}
       {(filters.cursor || data?.next_cursor) && (
         <div className="pager">

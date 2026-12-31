@@ -4,6 +4,8 @@ import Link from "next/link";
 import { whatsappLink } from "@/lib/format";
 import { site } from "@/site.config";
 
+import { PhoneIcon } from "./icons";
+
 export function Footer({ store, categories }: { store: PublicStore | null; categories: PublicCategory[] }) {
   const name = store?.name ?? site.name;
   const whatsapp = store ? whatsappLink(store.whatsapp_number) : null;
@@ -12,7 +14,9 @@ export function Footer({ store, categories }: { store: PublicStore | null; categ
     <footer className="foot">
       <div className="foot-in pad">
         <div>
-          <p className="d3">{site.hero.title}</p>
+          <p className="mark">{name}<span lang="ur" dir="rtl">{site.urduName}</span></p>
+          <p className="lead gap">{site.tagline}. Order online, no account needed.</p>
+          {store?.contact_phone && <a className="btn btn-pale" href={`tel:${store.contact_phone.replace(/\s/g, "")}`}><PhoneIcon className="icon-sm" />Call {store.contact_phone}</a>}
           {store?.address && <p className="pre gap">{store.address}</p>}
           {store?.hours && <p className="pre gap">{store.hours}</p>}
         </div>
@@ -40,7 +44,6 @@ export function Footer({ store, categories }: { store: PublicStore | null; categ
           </ul>
         </div>
       </div>
-      <div className="giant" aria-hidden="true">{name}</div>
     </footer>
   );
 }

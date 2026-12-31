@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { Listing, parseSort } from "@/components/listing";
+import { CategoryChips, Listing, parseSort } from "@/components/listing";
 import { loadCategories } from "@/lib/server";
 import { tagInfo } from "@/site.config";
 
@@ -26,11 +25,7 @@ export default async function AllProducts({ searchParams }: { searchParams: Prom
           {info?.urdu && <span className="urdu" lang="ur" dir="rtl" style={{ fontSize: 40, lineHeight: 1.7 }}>{info.urdu}</span>}
         </div>
         {info?.body && <p className="lead">{info.body}</p>}
-        {!tag && categories.length > 0 && (
-          <nav className="chips" aria-label="Categories">
-            {categories.filter((c) => c.parent_id === null).map((c) => <Link key={c.id} href={`/collections/${c.slug}`} className="chip">{c.name}</Link>)}
-          </nav>
-        )}
+        <CategoryChips categories={categories} current={tag ?? ""} />
       </div>
       <Listing path="/products" filters={{ sort: parseSort(sort), cursor, tag }} keep={{ tag }} />
     </main>

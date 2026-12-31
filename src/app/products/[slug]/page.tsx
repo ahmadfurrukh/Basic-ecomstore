@@ -85,11 +85,12 @@ export default async function ProductPage({ params }: { params: Params }) {
       <ProductView
         product={forBrowser}
         whatsapp={whatsapp}
+        phone={store?.contact_phone || null}
         paymentMethods={store?.payment_methods ?? []}
       />
       <div className="facts two-up">
         <section>
-          <h2 className="d3">About this piece</h2>
+          <h2 className="d3">Details</h2>
           {/* Sanitised by the API before it was stored, so it's safe to render as HTML. */}
           {product.description && <div className="prose" dangerouslySetInnerHTML={{ __html: product.description }} />}
         </section>

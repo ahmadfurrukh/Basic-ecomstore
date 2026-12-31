@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Listing, parseSort } from "@/components/listing";
+import { CategoryChips, Listing, parseSort } from "@/components/listing";
 import { loadCategories, loadStore } from "@/lib/server";
 
 type Params = Promise<{ slug: string }>;
@@ -46,6 +46,7 @@ export default async function Collection({ params, searchParams }: { params: Par
       <div className="page-head">
         <h1>{category.name}</h1>
         {category.description && <p className="lead">{category.description}</p>}
+        <CategoryChips categories={categories} current={parent?.slug ?? slug} />
         {children.length > 0 && (
           <div className="chips" style={{ marginTop: 8 }}>
             {children.map((child) => (

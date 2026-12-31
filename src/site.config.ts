@@ -13,18 +13,40 @@ export const site = {
   /** Only used while the dashboard cannot be reached. */
   name: "Chulha Corner",
   tagline: "Kitchenware for Pakistani homes",
-  description: "Karahi, tawa, chakla belan, masala boxes and jars, delivered across Pakistan.",
+  description: "Choppers, lunch boxes, air fryer liners, tawa and more kitchen tools, delivered across Pakistan.",
   /** The thin bar at the very top. Leave empty to hide it. */
-  announcement: "See your delivery charge before you order.",
+  announcement: "Cash on delivery across Pakistan",
   exchangeDays: 7,
-  hero: {
-    title: "Good tools, kept by the stove",
-    body: "Cookware, boards and jars for the way Pakistan cooks every day.",
-    cta: { label: "Shop the kitchen", href: "/products" },
-    second: { label: "Find by material", href: "/#materials" },
-    image: "/img/wall.jpg",
-    imageAlt: "Clay jug, a glass bottle holding a branch of red leaves, and wooden spoons on a kitchen counter",
-  },
+  /** The shop name in Urdu, beside the logo. */
+  urduName: "چولہا کارنر",
+  /** The large banners at the top. Each links to a list or a product. */
+  hero: [
+    { tone: "s1", urdu: "افطار کی تیاری", title: "Samosay ready before Maghrib", body: "Shapers, oil brushes and air fryer paper for a faster iftar kitchen.", cta: "Shop for Ramadan", href: "/products?tag=ramadan", image: "/img/b-samosa.jpg", alt: "Samosay in a basket with chutney and lemon" },
+    { tone: "s2", urdu: "لوہے کی کڑاہی", title: "Iron karahi, straight from stove to table", body: "Iron holds its heat while you fry the masala.", cta: "See the karahi", href: "/products/iron-karahi-with-two-handles", image: "/img/b-curry.jpg", alt: "Chicken salan cooking in a wide karahi" },
+    { tone: "s3", urdu: "بغیر بجلی", title: "Chop onions without electricity", body: "Press the lid a few times for salad, more for chutney.", cta: "See the chopper", href: "/products/hand-press-chopper-1-5-litre", image: "/img/chopper.jpg", alt: "Hand pressing a chopper full of green herbs" },
+  ],
+  /** The six categories with a picture on the home page, in order, with their Urdu names. The names and photos come from the dashboard. */
+  tiles: [
+    { slug: "cookware", urdu: "کڑاہی اور توا" },
+    { slug: "food-preparation", urdu: "کٹائی اور تیاری" },
+    { slug: "organisation", urdu: "مصالحہ اور جار" },
+    { slug: "baking", urdu: "ایئر فرائر اور بیکنگ" },
+    { slug: "dining-and-serving", urdu: "لنچ اور چائے" },
+    { slug: "utensils", urdu: "چمچ" },
+  ],
+  /** Products in "Start with these", by the last part of their web address. */
+  picks: ["hand-press-chopper-1-5-litre", "lunch-box-with-insulated-bag", "iron-karahi-with-two-handles", "glass-oil-spray-bottles-set-of-2", "iron-roti-tawa", "masala-box-set-of-2", "rechargeable-usb-juicer", "air-fryer-paper-liners-pack-of-100"],
+  /** Products that work together. A set shows only when every product in it is live. */
+  sets: [
+    { name: "Roti set", text: "Roll it, then puff it. Tawa, chakla and belan.", items: ["iron-roti-tawa", "wooden-chakla-belan-set"] },
+    { name: "Iftar frying set", text: "Shape samosay, brush the oil, use less of it.", items: ["samosa-and-kabab-kit", "silicone-spatula-and-oil-brush-set", "glass-oil-spray-bottles-set-of-2"] },
+    { name: "Salad and salan set", text: "Slice on the board, finish in the chopper.", items: ["hand-press-chopper-1-5-litre", "wooden-chopping-board"] },
+    { name: "School lunch set", text: "A box, a bag and shapes for the sandwiches.", items: ["lunch-box-with-insulated-bag", "food-shape-cutters-set-of-8"] },
+  ],
+  /** Urdu names under the product names, by the last part of the product's web address. */
+  urdu: {"iron-karahi-with-two-handles": "لوہے کی کڑاہی", "iron-roti-tawa": "لوہے کا توا", "masala-box-set-of-2": "مصالحہ باکس", "chai-set-6-clay-cups-and-3-strainers": "چائے سیٹ", "wooden-chopping-board": "لکڑی کا چاپنگ بورڈ", "wooden-chakla-belan-set": "چکلا بیلن", "airtight-pantry-jars-set-of-4": "اناج کے جار", "silicone-utensil-set-12-pieces": "سلیکون چمچ سیٹ", "hand-press-chopper-1-5-litre": "ہینڈ چوپر", "rechargeable-usb-juicer": "ریچارج ایبل جوسر", "sink-organiser-set": "سنک آرگنائزر", "bamboo-spatulas-with-steel-holder": "بانس کے چمچ", "grater-and-peeler-set": "گریٹر اور پیلر", "non-stick-pan-with-glass-lid": "نان اسٹک پین", "spice-jars-set-of-8": "مصالحہ جار", "glass-oil-spray-bottles-set-of-2": "آئل اسپرے بوتل", "baking-starter-set": "بیکنگ سیٹ", "samosa-and-kabab-kit": "سموسہ اور کباب کٹ", "lunch-box-with-insulated-bag": "لنچ باکس اور بیگ", "insulated-steel-bottle": "اسٹیل کی بوتل", "air-fryer-paper-liners-pack-of-100": "ایئر فرائر پیپر", "silicone-air-fryer-liner": "سلیکون ایئر فرائر لائنر", "digital-kitchen-scale": "ڈیجیٹل کچن اسکیل", "silicone-spatula-and-oil-brush-set": "اسپیچولا اور آئل برش", "multi-blade-vegetable-cutter": "سبزی کٹر", "rotary-cheese-grater": "گھومنے والا گریٹر", "silicone-chocolate-moulds-set-of-2": "چاکلیٹ مولڈ", "food-shape-cutters-set-of-8": "شیپ کٹر", "fried-egg-shape-rings-set-of-4": "انڈا رنگ", "burger-patty-press": "برگر پریس", "silicone-ice-cube-tray": "آئس کیوب ٹرے"} as Record<string, string>,
+  /** Words offered under the search box. */
+  searches: ["Chopper", "Air fryer", "Tawa", "Lunch box", "Grater"],
   /** Shop by material. Each one is a product tag. */
   materials: [
     { tag: "iron", name: "Iron", urdu: "لوہا", body: "Karahi and tawa that take high heat and get better with use.", image: "/img/iron.jpg", focus: "78% 50%" },
@@ -35,21 +57,16 @@ export const site = {
     { tag: "silicone", name: "Silicone", urdu: "سلیکون", body: "Soft tools for non-stick pans.", image: "", focus: "" },
     { tag: "plastic", name: "Plastic", urdu: "پلاسٹک", body: "Light pieces for quick jobs.", image: "", focus: "" },
   ],
-  /** Two picture links on the home page. Each one is a product tag. */
-  stories: [
-    { tag: "first-kitchen", name: "A first kitchen", body: "The pieces to buy first when the cupboards are empty.", image: "/img/still.jpg", imageAlt: "Glass jar of chickpeas, white bottle and stacked clay bowls on a stone table" },
-    { tag: "chai-at-five", name: "Chai at five", body: "Clay cups and the small things around them.", image: "/img/chai.jpg", imageAlt: "Chai in a ribbed clay cup with ginger and cardamom" },
-  ],
   care: {
-    title: "Iron gets better the more you use it",
-    body: "Rinse it warm, dry it straight away, wipe on a thin coat of oil. Do that and a tawa will turn darker and smoother every year.",
-    image: "/img/tawa.jpg",
-    imageAlt: "Roti puffing up on a hot iron tawa",
+    title: "A tawa gets better every year you use it",
+    body: "Rinse it warm, dry it straight away and wipe on a little oil. The iron turns darker and smoother.",
+    image: "/img/b-paratha.jpg",
+    imageAlt: "Parathas browning on a hot tawa",
   },
   /** Other tags that have a heading of their own on /products?tag=... */
-  tags: { featured: "Start with these", "best-seller": "Best sellers", new: "New in" } as Record<string, string>,
+  tags: { trending: "Trending now", ramadan: "Ready for Ramadan", featured: "Everyday favourites", "first-kitchen": "A first kitchen", "chai-at-five": "Chai at five", "best-seller": "Best sellers", new: "New in" } as Record<string, string>,
   /** Small labels on product photos, by tag. */
-  badges: { new: "New", "best-seller": "Best seller" } as Record<string, string>,
+  badges: { new: "New", "best-seller": "Best seller", trending: "Trending" } as Record<string, string>,
 };
 
 /** The heading, line and Urdu name for a tag, wherever it is defined above. */
@@ -57,7 +74,5 @@ export function tagInfo(tag?: string): { name: string; body?: string; urdu?: str
   if (!tag) return null;
   const material = site.materials.find((m) => m.tag === tag);
   if (material) return material;
-  const story = site.stories.find((s) => s.tag === tag);
-  if (story) return story;
   return site.tags[tag] ? { name: site.tags[tag] } : null;
 }
